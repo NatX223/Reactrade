@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.29;
+
+import { Limits, TokenRule, SkipReason } from "../types/ReactradeTypes.sol";
+
+/// @title IVault: one per user, on Base Sepolia
+/// @notice Holds the owner's tokens and copies the traders they follow.
+///         Only two things can move funds: the owner (withdraw/unwrap) and an authenticated
+///         Reactive callback (executeCopy), inside the owner's limits, with output kept in the vault.
+///
+///         ETH rule:
+///         - Plain ETH sent to the vault (receive) is GAS: it pays the vault's callback fees.
+///         - ETH becomes tradable WETH only through wrap().
+interface IVault {
+    // ── Events ─────────────────────────────────────────────────
+    event Deposited(address indexed token, uint256 amount);
+    event Withdrawn(address indexed token, uint256 amount, address indexed to);
+    event GasFunded(address indexed from, uint256 amount);
+    event Followed(address indexed trader, Limits limits);
+    event LimitsUpdated(address indexed trader, Limits limits);
+    event Unfollowed(address indexed trader);
+    event PausedSet(bool paused);
+    event TokenRuleSet(address indexed token, TokenRule rule);
+    event CopyExecuted(
+        address indexed trader,
+        uint256 indexed originTxHash,
+        address tokenIn,
+        address tokenOut,
+        uint256 traderAmountIn,
+        uint256 traderAmountOut,
+        uint256 amountIn,
+        uint256 amountOut,
+        uint256 originBlock
+    );
+    event CopySkipped(address indexed trader, uint256 indexed originTxHash, SkipReason reason);
+
+    // ── Gas (ETH that pays callback fees) ──────────────────────
+    /// Any plain ETH transfer tops up the gas tank. The callback proxy charges fees from it
+    /// automatically after each copy (via the inherited pay()).
+    receive() external payable;
+    /// Pays off any callback debt from the gas tank, so copies resume.
+    function coverDebt() external;
+    /// Gas tank (native ETH balance) and outstanding debt at the callback proxy.
+    function gasStatus() external view returns (uint256 tank, uint256 debt);
+
+    // ── Funds (owner only) ─────────────────────────────────────
+    /// Wraps msg.value into WETH for trading. The only way ETH becomes tradable.
+    function wrap() external payable;
+    /// Unwraps `amount` WETH and sends native ETH to `to`. Works even while paused.
+    function unwrap(uint256 amount, address payable to) external;
+    /// Pulls an ERC-20 from the owner (needs approve first).
+    function deposit(address token, uint256 amount) external;
+    /// Sends an ERC-20 to `to`. Works even while paused.
+    function withdraw(address token, uint256 amount, address to) external;
+
+    // ── Copy settings (owner only) ─────────────────────────────
+    /// Start copying `trader` with these limits (reported to the factory → CopyReactive starts watching).
+    function follow(address trader, Limits calldata limits) external;
+    function updateLimits(address trader, Limits calldata limits) external;
+    /// Stop copying `trader` (reported to the factory → CopyReactive may stop watching).
+    function unfollow(address trader) external;
+    /// Which tokens may be traded and how much per trade / per day.
+    function setTokenRule(address token, TokenRule calldata rule) external;
+    /// Kill switch: while paused, every copy is skipped.
+    function setPaused(bool paused) external;
+
+    // ── The copy (Reactive callback) ───────────────────────────
+    /// Called through the callback proxy for CopyReactive. Checks limits, swaps the owner's share of
+    /// the trader's swap on Uniswap v3, emits CopyExecuted, or CopySkipped(reason). Never reverts on a
+    /// rule failure. `rvm` is filled in by the network with the sender's address.
+    function executeCopy(
+        address rvm,
+        address trader,
+        address tokenIn,
+        address tokenOut,
+        uint256 traderAmountIn,
+        uint256 traderAmountOut,
+        uint256 originBlock,
+        uint256 originTxHash
+    ) external;
+
+    // ── Views ──────────────────────────────────────────────────
+    function owner() external view returns (address);
+    function factory() external view returns (address);
+    function paused() external view returns (bool);
+    function limitsOf(address trader) external view returns (Limits memory limits, bool following);
+    function tokenRule(address token) external view returns (TokenRule memory);
+    function spentToday(address token) external view returns (uint256);
+    function lastCopyAt(address trader) external view returns (uint256);
+}
