@@ -71,6 +71,7 @@ interface IVault {
     function executeCopy(
         address rvm,
         address trader,
+        address counterparty,
         address tokenIn,
         address tokenOut,
         uint256 traderAmountIn,
@@ -87,4 +88,7 @@ interface IVault {
     function tokenRule(address token) external view returns (TokenRule memory);
     function spentToday(address token) external view returns (uint256);
     function lastCopyAt(address trader) external view returns (uint256);
+    function router() external view returns (address);            // SwapRouter02, fixed at creation
+    function weth() external view returns (address);              // fixed at creation
+    function uniswapV3Factory() external view returns (address);  // fixed at creation, used for getPool
 }
