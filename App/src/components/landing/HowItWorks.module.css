@@ -1,0 +1,160 @@
+/* No ancestor of the stage may set overflow: hidden, or sticky breaks. */
+.section {
+  position: relative;
+  height: 2600px;
+  background: var(--echo);
+  color: var(--on-echo);
+  scroll-margin-top: 0;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: min(100vh, 860px);
+  box-sizing: border-box;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--space-18) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--on-echo-muted);
+}
+
+.beats {
+  position: relative;
+  min-height: 300px;
+}
+
+.beat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+}
+
+.beatTitle {
+  margin: 0 0 20px;
+  font-size: clamp(56px, 9vw, 136px);
+  line-height: 0.9;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+}
+
+.beatBody {
+  margin: 0;
+  max-width: 560px;
+  font-size: 20px;
+  line-height: 31px;
+  color: var(--on-echo-muted);
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.axis {
+  position: relative;
+  height: 96px;
+}
+
+.axisLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  height: 2px;
+  background: var(--on-echo-axis);
+}
+
+.tick {
+  position: absolute;
+  top: 34px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.tickMark {
+  width: 2px;
+  height: 14px;
+  background: var(--on-echo-tick);
+}
+
+.tickLabel {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--on-echo-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot {
+  position: absolute;
+  top: 41px;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  border-radius: var(--radius-pill);
+}
+
+.theirs {
+  background: var(--on-echo);
+}
+
+.ring {
+  border: 2px solid var(--on-echo);
+}
+
+.you {
+  background: var(--pollen);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--on-echo-muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border-radius: var(--radius-pill);
+}
+
+.readout {
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  color: var(--pollen);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,26 @@
+.footer {
+  background: var(--ground);
+  color: var(--ink-muted);
+}
+
+.inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--space-8);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: 15px;
+}
+
+.links {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.link,
+.link:hover {
+  color: var(--ink);
+}

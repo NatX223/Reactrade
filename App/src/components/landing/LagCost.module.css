@@ -1,0 +1,101 @@
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--space-36) var(--space-8) 128px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 56px 80px;
+  align-items: start;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 520px;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 0.92;
+  font-weight: 900;
+  font-variation-settings: "wdth" 64;
+}
+
+.lead {
+  margin: 0;
+  font-size: 20px;
+  line-height: 31px;
+  color: var(--ink-muted);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: var(--space-3);
+}
+
+.bar {
+  --bar-weight: 500;
+  --bar-value: var(--ink);
+  --bar-fill: var(--echo-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mine {
+  --bar-weight: 900;
+  --bar-value: var(--echo-ink);
+  --bar-fill: var(--echo);
+}
+
+.barHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.barName {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: var(--bar-weight);
+  font-variation-settings: "wdth" 80;
+}
+
+.barValue {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--bar-value);
+}
+
+.track {
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--sunken);
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--bar-fill);
+  transition: width 0.9s var(--ease-out);
+}
+
+.note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}

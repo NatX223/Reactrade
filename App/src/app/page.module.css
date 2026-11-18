@@ -1,0 +1,9 @@
+/*
+ * overflow-x: clip, not hidden: hidden would create a scroll container and
+ * break the sticky how-it-works stage.
+ */
+.page {
+  background: var(--ground);
+  color: var(--ink);
+  overflow-x: clip;
+}

@@ -1,26 +1,185 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens, generated from designs/reactrade-landing-handoff/reference/tokens.json.
+ * Fog (light) is the default ground. Night (dark) is applied per section with
+ * data-theme="dark", e.g. the limits section and the footer.
+ */
+:root,
+[data-theme="light"] {
+  /* colour */
+  --ground: #ece9f3;
+  --raised: #f6f4fa;
+  --sunken: #dcd7e8;
+  --line: #cfc9df;
+  --line-strong: #17132e;
+  --ink: #17132e;
+  --ink-muted: #5b5672;
+  --echo: #5a3ff0;
+  --echo-ink: #5a3ff0;
+  --echo-soft: #9a90be;
+  --on-echo: #ffffff;
+  --on-echo-muted: #e3ddff;
+  --pollen: #edf25c;
+  --on-pollen: #17132e;
+  --gain: #17693f;
+  --loss: #c23b22;
+  --focus: #5a3ff0;
+
+  /* derived: states and translucent strokes used on violet / night grounds */
+  --echo-ink-hover: #3f27c9;
+  --echo-track: #b9adfa;
+  --echo-border: #8e7bff;
+  --on-echo-axis: rgb(255 255 255 / 0.35);
+  --on-echo-tick: rgb(255 255 255 / 0.5);
+
+  /* type */
+  --font-family-display: var(--font-display), "Anybody", system-ui, sans-serif;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-18: 72px;
+  --space-36: 144px;
+
+  /* radius */
+  --radius-field: 16px;
+  --radius-panel: 28px;
+  --radius-pill: 999px;
+
+  /* echo opacities, nearest first */
+  --echo-1: 0.55;
+  --echo-2: 0.3;
+  --echo-3: 0.14;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark"] {
+  --ground: #17132e;
+  --raised: #231e40;
+  --sunken: #120f24;
+  --line: #3a3460;
+  --line-strong: #6e6890;
+  --ink: #ece9f3;
+  --ink-muted: #a9a3c2;
+  --echo-ink: #a897ff;
+  --echo-soft: #6e6890;
+  --gain: #4fd08e;
+  --loss: #ff8a73;
+  --focus: #a897ff;
+
+  /* derived, Night only: states and tints used by the app screens */
+  --echo-ink-hover: #c9beff;
+  --raised-hover: #2a2450;
+  --echo-tint: rgb(90 63 240 / 0.22);
+  --pollen-tint: rgb(237 242 92 / 0.12);
+  --pollen-flash: rgb(237 242 92 / 0.16);
+  --loss-tint: rgb(255 138 115 / 0.12);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background: var(--ground);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-family-display);
+  font-size: 17px;
+  line-height: 27px;
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--echo-ink);
+}
+a:hover {
+  color: var(--echo-ink-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* On violet grounds the violet focus ring would vanish. */
+[data-ground="echo"] :focus-visible {
+  outline-color: var(--on-echo);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/*
+ * Pill actions. On hover a violet echo of the pill slides out behind it.
+ * The fill lives on ::after and the echo on ::before so the echo can sit
+ * behind the fill inside the pill's own stacking context.
+ * Set --pill-bg, --pill-border and --pill-echo per variant.
+ */
+.pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-family: var(--font-family-display);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pill::after,
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.pill::after {
+  z-index: -1;
+  box-sizing: border-box;
+  background: var(--pill-bg, transparent);
+  border: 1.5px solid var(--pill-border, transparent);
+}
+.pill::before {
+  z-index: -2;
+  background: var(--pill-echo, var(--echo));
+  opacity: 0;
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.3s var(--ease-out);
+}
+.pill:hover::before {
+  opacity: var(--echo-1);
+  transform: translate(5px, 4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill::before {
+    transition: none;
+  }
 }

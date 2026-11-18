@@ -1,0 +1,150 @@
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6) 40px;
+}
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  color: var(--ink-muted);
+}
+.address {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.copyAddr {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: var(--raised);
+  color: var(--ink);
+  cursor: pointer;
+}
+.cadence {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.ctaCol {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 360px;
+}
+.ctaNote {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.swaps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.swapsHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-bottom: 8px;
+}
+.swap {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.theyLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.time {
+  width: 64px;
+  color: var(--ink-muted);
+}
+.who {
+  width: 44px;
+  font-weight: 800;
+}
+.echoLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: var(--echo-ink);
+}
+
+.hist {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 120px;
+}
+.histBar {
+  flex: 1;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--echo-soft);
+}
+.histBarHot {
+  background: var(--echo-ink);
+}
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.histStats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  .ctaCol {
+    margin-left: 0;
+    align-items: flex-start;
+  }
+  .ctaNote {
+    text-align: left;
+  }
+}

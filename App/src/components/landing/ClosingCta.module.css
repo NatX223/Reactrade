@@ -1,0 +1,44 @@
+.section {
+  background: var(--echo);
+  color: var(--on-echo);
+}
+
+.inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 160px var(--space-8) var(--space-36);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.headline {
+  font-size: clamp(56px, 10vw, 160px);
+  line-height: 0.86;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.primary,
+.primary:hover {
+  --pill-bg: var(--pollen);
+  --pill-echo: var(--on-echo);
+  height: 56px;
+  padding: 0 28px;
+  color: var(--on-pollen);
+  font-weight: 800;
+}
+
+.secondary,
+.secondary:hover {
+  --pill-border: var(--on-echo);
+  --pill-echo: var(--on-echo);
+  height: 56px;
+  padding: 0 28px;
+  color: var(--on-echo);
+  font-weight: 700;
+}

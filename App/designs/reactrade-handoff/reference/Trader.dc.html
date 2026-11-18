@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reactrade: Swing, demo trader</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&display=swap">
+<style>
+body{margin:0;background:#17132E}
+a{color:#A897FF}a:hover{color:#C9BEFF}
+:focus-visible{outline:2px solid #A897FF;outline-offset:3px}
+.rt-live{position:relative;display:inline-block;width:8px;height:8px;border-radius:999px;background:#ECE9F3}
+.rt-live::after{content:"";position:absolute;inset:0;border-radius:999px;border:1.5px solid #A897FF;animation:rt-ring 1.8s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes rt-ring{from{transform:scale(1);opacity:.8}to{transform:scale(3.4);opacity:0}}
+.rt-cta{transition:box-shadow .18s cubic-bezier(.2,.7,.2,1), transform .18s cubic-bezier(.2,.7,.2,1)}
+.rt-cta:hover{box-shadow:4px 4px 0 0 #5A3FF0;transform:translate(-2px,-2px);color:#17132E}
+@media (prefers-reduced-motion:reduce){.rt-live::after{animation:none}.rt-cta{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #17132E; color: #ECE9F3; font-family: 'Anybody', system-ui, sans-serif; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; overflow-x: clip;">
+
+  <header style="border-bottom: 1px solid #3A3460;">
+    <nav aria-label="Main" style="max-width: 1360px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px;">
+      <a href="Main.dc.html" style="position: relative; display: inline-block; color: #ECE9F3; font-size: 22px; line-height: 28px; font-weight: 900; font-variation-settings: 'wdth' 70; text-decoration: none;">
+        <span aria-hidden="true" style="position: absolute; left: 3px; top: 2px; color: #5A3FF0; opacity: .7; font-variation-settings: 'wdth' 82; white-space: nowrap;">Reactrade</span>
+        <span style="position: relative;">Reactrade</span>
+      </a>
+      <div style="display: flex; gap: 28px; font-size: 15px; font-weight: 700;">
+        <a href="Main.dc.html" aria-current="page" style="color: #ECE9F3; text-decoration: none; padding: 6px 0; border-bottom: 2px solid #EDF25C;">Discover</a>
+        <a href="Activity.dc.html" style="color: #A9A3C2; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent;">Your copy</a>
+      </div>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #3A3460; font-size: 14px; color: #A9A3C2;"><span style="width: 8px; height: 8px; border-radius: 999px; background: #4FD08E;"></span>Base Sepolia</span>
+        <button type="button" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #231E40; color: #ECE9F3; font-family: 'Anybody', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer;">0x71C2…3f2A</button>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width: 1360px; margin: 0 auto; padding: 32px 32px 96px; display: flex; flex-direction: column; gap: 32px;">
+    <a href="Main.dc.html" style="align-self: flex-start; font-weight: 700; text-decoration: none;">Back to Discover</a>
+
+    <section style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px;">
+      <span style="position: relative; width: 88px; height: 80px; flex: none;" aria-hidden="true">
+        <span style="position: absolute; left: 24px; top: 14px; width: 64px; height: 64px; border-radius: 999px; background: #5A3FF0; opacity: .3;"></span>
+        <span style="position: absolute; left: 12px; top: 7px; width: 64px; height: 64px; border-radius: 999px; background: #5A3FF0; opacity: .6;"></span>
+        <span style="position: absolute; left: 0; top: 0; width: 64px; height: 64px; border-radius: 999px; background: #EDF25C;"></span>
+      </span>
+      <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+          <h1 style="margin: 0; font-size: 56px; line-height: 56px; font-weight: 900; font-variation-settings: 'wdth' 62;">Swing</h1>
+          <span style="padding: 4px 10px; border-radius: 999px; border: 1.5px solid #6E6890; font-size: 13px; line-height: 16px; color: #A9A3C2;">Demo trader</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; color: #A9A3C2;">
+          <span style="display: inline-flex; align-items: center; gap: 8px;">0x3b9c4f02a8d1e6c75b3a90f1d24e8c6b7a1fe104
+            <button type="button" aria-label="Copy address" style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 0; background: #231E40; cursor: pointer;">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="2" fill="none" stroke="#ECE9F3" stroke-width="1.5"></rect><path d="M3 10V4a2 2 0 0 1 2-2h5" fill="none" stroke="#ECE9F3" stroke-width="1.5" stroke-linecap="round"></path></svg>
+            </button>
+          </span>
+          <span style="display: inline-flex; align-items: center; gap: 10px;"><span class="rt-live" aria-hidden="true"></span>Swaps about every 3 minutes</span>
+        </div>
+      </div>
+      <div style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: 360px;">
+        <a href="Follow.dc.html" class="rt-cta" style="display: inline-flex; align-items: center; height: 56px; padding: 0 32px; border-radius: 999px; background: #EDF25C; color: #17132E; font-size: 17px; font-weight: 800; text-decoration: none;">Copy Swing</a>
+        <span style="font-size: 14px; line-height: 20px; color: #A9A3C2; text-align: right;">One transaction. New vaults get starter gas and 1,000 mUSDC to test with.</span>
+      </div>
+    </section>
+
+    <section aria-label="Stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px;">
+      <div style="background: #231E40; border-radius: 28px; padding: 22px 24px;">
+        <div style="font-size: 14px; color: #A9A3C2;">People copying</div>
+        <div style="font-size: 40px; line-height: 44px; font-weight: 900; font-variation-settings: 'wdth' 64;">22</div>
+      </div>
+      <div style="background: #231E40; border-radius: 28px; padding: 22px 24px;">
+        <div style="font-size: 14px; color: #A9A3C2;">Copies made</div>
+        <div style="font-size: 40px; line-height: 44px; font-weight: 900; font-variation-settings: 'wdth' 64;">1,284</div>
+      </div>
+      <div style="background: #5A3FF0; border-radius: 28px; padding: 22px 24px; color: #FFFFFF;">
+        <div style="font-size: 14px; color: #E3DDFF;">Median echo</div>
+        <div style="position: relative; font-size: 40px; line-height: 44px; font-weight: 900; font-variation-settings: 'wdth' 64;">
+          <span aria-hidden="true" style="position: absolute; left: 0; top: 0; transform: translate(.06em, .04em); opacity: .35; font-variation-settings: 'wdth' 76; white-space: nowrap;">+1.2 s</span>
+          <span style="position: relative;">+1.2 s</span>
+        </div>
+      </div>
+      <div style="background: #231E40; border-radius: 28px; padding: 22px 24px;">
+        <div style="font-size: 14px; color: #A9A3C2;">Swaps, last 7 days</div>
+        <div style="font-size: 40px; line-height: 44px; font-weight: 900; font-variation-settings: 'wdth' 64;">3,310</div>
+      </div>
+      <div style="background: #231E40; border-radius: 28px; padding: 22px 24px;">
+        <div style="font-size: 14px; color: #A9A3C2;">Trades</div>
+        <div style="font-size: 26px; line-height: 44px; font-weight: 900; font-variation-settings: 'wdth' 70;">WETH and mUSDC</div>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+      <section aria-labelledby="recent" style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px;">
+          <h2 id="recent" style="margin: 0; font-size: 32px; line-height: 36px; font-weight: 900; font-variation-settings: 'wdth' 64;">Recent swaps</h2>
+          <span style="font-size: 14px; color: #A9A3C2;">Their swap, then the echo it made</span>
+        </div>
+        <sc-for list="{{swaps}}" as="s" hint-placeholder-count="6">
+          <div style="padding: 16px 0; border-bottom: 1px solid #3A3460; display: flex; flex-direction: column; gap: 6px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+              <span style="width: 64px; color: #A9A3C2;">{{s.time}}</span>
+              <span style="font-weight: 800; width: 44px;">They</span>
+              <span>swapped <strong>{{s.inAmt}}</strong> for <strong>{{s.outAmt}}</strong></span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-left: {{s.indent}}; color: #A897FF;">
+              <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: #EDF25C; color: #17132E; font-weight: 800; font-size: 14px;">{{s.lag}}</span>
+              <span>copied by <strong>{{s.vaults}}</strong> vaults</span>
+              <span style="color: #A9A3C2;">{{s.skips}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+
+      <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+        <section aria-labelledby="dist" style="background: #231E40; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <h2 id="dist" style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800;">Echo time, last 200 copies</h2>
+          <div style="display: flex; align-items: flex-end; gap: 6px; height: 120px;" role="img" aria-label="Most copies landed between 1.0 and 1.6 seconds after the trader's swap">
+            <sc-for list="{{hist}}" as="h" hint-placeholder-count="10">
+              <span style="flex: 1; height: {{h.h}}; border-radius: 6px 6px 2px 2px; background: {{h.c}};"></span>
+            </sc-for>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #A9A3C2;"><span>0.8 s</span><span>1.6 s</span><span>2.4 s</span></div>
+          <dl style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+            <div><dt style="font-size: 13px; color: #A9A3C2;">Median</dt><dd style="margin: 0; font-weight: 800;">1.2 s</dd></div>
+            <div><dt style="font-size: 13px; color: #A9A3C2;">90% within</dt><dd style="margin: 0; font-weight: 800;">1.6 s</dd></div>
+            <div><dt style="font-size: 13px; color: #A9A3C2;">Slowest</dt><dd style="margin: 0; font-weight: 800;">2.3 s</dd></div>
+          </dl>
+        </section>
+        <section aria-labelledby="what" style="background: #231E40; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px;">
+          <h2 id="what" style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800;">What gets copied</h2>
+          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #A9A3C2;">
+            <li>Their single-hop Uniswap v3 swaps on supported pairs.</li>
+            <li>Your share is a percentage of their size, which you choose next.</li>
+            <li>Anything outside your limits is skipped, and you see why.</li>
+            <li>Native ETH swaps aren't copied yet.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var mk = function (time, a, b, lagMs, vaults, skips) {
+      return { time: time, inAmt: a, outAmt: b, lag: '+' + (lagMs / 1000).toFixed(1) + ' s', indent: Math.min(160, lagMs / 100 * 8) + 'px', vaults: vaults, skips: skips };
+    };
+    var hs = [4, 10, 26, 58, 92, 100, 64, 30, 14, 6, 3, 2];
+    return {
+      swaps: [
+        mk('14:21:07', '0.30 WETH', '861 mUSDC', 1200, '22', 'none skipped'),
+        mk('14:18:02', '1,200 mUSDC', '0.42 WETH', 1300, '21', '1 skipped: daily cap'),
+        mk('14:15:11', '0.25 WETH', '716 mUSDC', 1100, '21', 'none skipped'),
+        mk('14:12:04', '900 mUSDC', '0.31 WETH', 1500, '20', '2 skipped: slippage'),
+        mk('14:09:10', '0.40 WETH', '1,146 mUSDC', 1200, '20', 'none skipped'),
+        mk('14:06:03', '1,500 mUSDC', '0.52 WETH', 1400, '19', '1 skipped: cooldown')
+      ],
+      hist: hs.map(function (v, i) { return { h: v + '%', c: (i >= 3 && i <= 6) ? '#A897FF' : '#6E6890' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+/* Shared pieces of the app screens. Night theme tokens only. */
+
+.main {
+  max-width: 1360px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 32px var(--space-8) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.back {
+  align-self: flex-start;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.small {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-muted);
+}
+
+.panel {
+  background: var(--raised);
+  border-radius: var(--radius-panel);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 800;
+}
+
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.h1 {
+  margin: 0;
+  font-size: 56px;
+  line-height: 56px;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+}
+
+.h2 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 900;
+  font-variation-settings: "wdth" 64;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px var(--space-6);
+}
+
+/* Main column + aside, as on Trader, Copy and Your copy. */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  align-items: flex-start;
+}
+.primaryCol {
+  flex: 999 1 640px;
+  min-width: 0;
+}
+.aside {
+  flex: 1 1 360px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Stat tiles */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-4);
+}
+.tile {
+  background: var(--raised);
+  border-radius: var(--radius-panel);
+  padding: 22px var(--space-6);
+}
+.tileEcho {
+  background: var(--echo);
+  color: var(--on-echo);
+}
+.tileLabel {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.tileEcho .tileLabel {
+  color: var(--on-echo-muted);
+}
+.tileValue {
+  position: relative;
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 900;
+  font-variation-settings: "wdth" 64;
+}
+.tileValueEcho {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(0.06em, 0.04em);
+  opacity: 0.35;
+  font-variation-settings: "wdth" 76;
+  white-space: nowrap;
+}
+.tileValueSolid {
+  position: relative;
+}
+
+.dl {
+  margin: 0;
+}
+.dt {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+/* Small outlined tag */
+.tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line-strong);
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.tagSmall {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* Live dot */
+.live {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+}
+.live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--echo-ink);
+  animation: ring 1.8s var(--ease-out) infinite;
+}
+.liveOff {
+  background: var(--echo-soft);
+}
+.liveOff::after {
+  display: none;
+}
+@keyframes ring {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+/* Lag chip: +1.2 s */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--pollen);
+  color: var(--on-pollen);
+  font-weight: 800;
+  font-size: 14px;
+}
+.chipSkipped {
+  background: var(--echo);
+  color: var(--on-echo);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-family-display);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover {
+  color: var(--ink);
+}
+.btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.btnOutline {
+  border-color: var(--ink);
+}
+.btnGhost {
+  border-color: var(--line-strong);
+  font-weight: 700;
+}
+.btnDanger,
+.btnDanger:hover {
+  border-color: var(--loss);
+  color: var(--loss);
+  font-weight: 700;
+}
+.btnPollen,
+.btnPollen:hover {
+  border: 0;
+  background: var(--pollen);
+  color: var(--on-pollen);
+}
+
+/* The primary CTA: a violet offset shadow on hover. */
+.cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 56px;
+  padding: 0 32px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--pollen);
+  color: var(--on-pollen);
+  font-family: var(--font-family-display);
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    box-shadow 0.18s var(--ease-out),
+    transform 0.18s var(--ease-out);
+}
+.cta:hover:not(:disabled) {
+  box-shadow: 4px 4px 0 0 var(--echo);
+  transform: translate(-2px, -2px);
+  color: var(--on-pollen);
+}
+.cta:disabled {
+  cursor: default;
+}
+
+/* Fields inside panels */
+.field {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 var(--space-4);
+  background: var(--sunken);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-field);
+  color: var(--ink);
+  font-family: var(--font-family-display);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.fieldLabel {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--echo-ink);
+}
+
+/* Bars */
+.bar {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sunken);
+  overflow: hidden;
+}
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--pollen);
+  border-radius: var(--radius-pill);
+  transition: width 0.4s var(--ease-out);
+}
+.barLow {
+  background: var(--loss);
+}
+
+.error {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--loss);
+}
+
+/* Loading: sunken blocks, no spinners. */
+.skeleton {
+  display: block;
+  background: var(--sunken);
+  border-radius: 12px;
+}
+.skeletonText {
+  display: inline-block;
+  vertical-align: middle;
+  background: var(--sunken);
+  border-radius: 8px;
+  color: transparent;
+}
+
+/* Empty and not-connected panels */
+.statePanel {
+  background: var(--raised);
+  border-radius: var(--radius-panel);
+  padding: var(--space-12) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+.stateTitle {
+  margin: 0;
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 900;
+  font-variation-settings: "wdth" 64;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live::after {
+    animation: none;
+  }
+  .cta,
+  .barFill {
+    transition: none;
+  }
+  .cta:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+  .h1 {
+    font-size: 44px;
+    line-height: 46px;
+  }
+}

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reactrade: Your copy of Swing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&display=swap">
+<style>
+body{margin:0;background:#17132E}
+a{color:#A897FF}a:hover{color:#C9BEFF}
+:focus-visible{outline:2px solid #A897FF;outline-offset:3px}
+.rt-live{position:relative;display:inline-block;width:8px;height:8px;border-radius:999px;background:#ECE9F3}
+.rt-live::after{content:"";position:absolute;inset:0;border-radius:999px;border:1.5px solid #A897FF;animation:rt-ring 1.8s cubic-bezier(.2,.7,.2,1) infinite}
+.rt-live.off{background:#6E6890}.rt-live.off::after{display:none}
+@keyframes rt-ring{from{transform:scale(1);opacity:.8}to{transform:scale(3.4);opacity:0}}
+.rt-new{animation:rt-land .9s ease-out}
+@keyframes rt-land{from{background:rgba(237,242,92,.16)}to{background:transparent}}
+.rt-echo{animation:rt-slide .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes rt-slide{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rt-live::after,.rt-new,.rt-echo{animation:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #17132E; color: #ECE9F3; font-family: 'Anybody', system-ui, sans-serif; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; overflow-x: clip;">
+
+  <header style="border-bottom: 1px solid #3A3460;">
+    <nav aria-label="Main" style="max-width: 1360px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px;">
+      <a href="Main.dc.html" style="position: relative; display: inline-block; color: #ECE9F3; font-size: 22px; line-height: 28px; font-weight: 900; font-variation-settings: 'wdth' 70; text-decoration: none;">
+        <span aria-hidden="true" style="position: absolute; left: 3px; top: 2px; color: #5A3FF0; opacity: .7; font-variation-settings: 'wdth' 82; white-space: nowrap;">Reactrade</span>
+        <span style="position: relative;">Reactrade</span>
+      </a>
+      <div style="display: flex; gap: 28px; font-size: 15px; font-weight: 700;">
+        <a href="Main.dc.html" style="color: #A9A3C2; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent;">Discover</a>
+        <a href="Activity.dc.html" aria-current="page" style="color: #ECE9F3; text-decoration: none; padding: 6px 0; border-bottom: 2px solid #EDF25C;">Your copy</a>
+      </div>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; background: #231E40; font-size: 14px; font-weight: 700;"><span style="width: 8px; height: 8px; border-radius: 999px; background: #EDF25C;"></span>Gas: about {{copiesLeft}} copies left</span>
+        <span style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #3A3460; font-size: 14px; color: #A9A3C2;"><span style="width: 8px; height: 8px; border-radius: 999px; background: #4FD08E;"></span>Base Sepolia</span>
+        <button type="button" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #231E40; color: #ECE9F3; font-family: 'Anybody', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer;">0x71C2…3f2A</button>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width: 1360px; margin: 0 auto; padding: 36px 32px 96px; display: flex; flex-direction: column; gap: 28px;">
+
+    <section style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px;">
+      <span style="position: relative; width: 60px; height: 54px; flex: none;" aria-hidden="true">
+        <span style="position: absolute; left: 16px; top: 10px; width: 44px; height: 44px; border-radius: 999px; background: #5A3FF0; opacity: .3;"></span>
+        <span style="position: absolute; left: 8px; top: 5px; width: 44px; height: 44px; border-radius: 999px; background: #5A3FF0; opacity: .6;"></span>
+        <span style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 999px; background: #EDF25C;"></span>
+      </span>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <h1 style="margin: 0; font-size: 48px; line-height: 50px; font-weight: 900; font-variation-settings: 'wdth' 62;">You're copying Swing</h1>
+        <span style="display: inline-flex; align-items: center; gap: 10px; color: #A9A3C2;"><span class="rt-live {{liveClass}}" aria-hidden="true"></span>{{status}}</span>
+      </div>
+      <div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+        <button type="button" role="switch" aria-checked="{{onStr}}" onClick="{{toggle}}" style="display: inline-flex; align-items: center; gap: 12px; height: 48px; padding: 0 18px 0 12px; border-radius: 999px; border: 1.5px solid #3A3460; background: #231E40; cursor: pointer; color: #ECE9F3; font-family: 'Anybody', sans-serif; font-weight: 700; font-size: 15px;">
+          <span style="position: relative; width: 52px; height: 30px; box-sizing: border-box; border-radius: 999px; border: 1.5px solid {{trackBorder}}; background: {{trackBg}}; transition: background .18s, border-color .18s;">
+            <span style="position: absolute; top: 3px; left: {{knobLeft}}; width: 21px; height: 21px; border-radius: 999px; background: {{knobBg}}; transition: left .2s cubic-bezier(.3,1.5,.5,1), background .18s;"></span>
+          </span>{{toggleLabel}}
+        </button>
+        <button type="button" style="height: 48px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #FF8A73; background: transparent; color: #FF8A73; font-family: 'Anybody', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer;">Unfollow</button>
+      </div>
+    </section>
+
+    <section aria-label="Your results" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px;">
+      <div style="background: #231E40; border-radius: 28px; padding: 22px 24px;"><div style="font-size: 14px; color: #A9A3C2;">Copies</div><div style="font-size: 40px; line-height: 44px; font-weight: 900; font-variation-settings: 'wdth' 64;">{{copied}}</div></div>
+      <div style="background: #231E40; border-radius: 28px; padding: 22px 24px;"><div style="font-size: 14px; color: #A9A3C2;">Skipped</div><div style="font-size: 40px; line-height: 44px; font-weight: 900; font-variation-settings: 'wdth' 64;">{{skipped}}</div></div>
+      <div style="background: #5A3FF0; border-radius: 28px; padding: 22px 24px; color: #FFFFFF;"><div style="font-size: 14px; color: #E3DDFF;">Your median echo</div>
+        <div style="position: relative; font-size: 40px; line-height: 44px; font-weight: 900; font-variation-settings: 'wdth' 64;"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; transform: translate(.06em, .04em); opacity: .35; font-variation-settings: 'wdth' 76; white-space: nowrap;">+1.2 s</span><span style="position: relative;">+1.2 s</span></div></div>
+      <div style="background: #231E40; border-radius: 28px; padding: 22px 24px;"><div style="font-size: 14px; color: #A9A3C2;">Average slippage</div><div style="font-size: 40px; line-height: 44px; font-weight: 900; font-variation-settings: 'wdth' 64;">0.2%</div></div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+      <section aria-labelledby="feed" style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px;">
+          <h2 id="feed" style="margin: 0; font-size: 32px; line-height: 36px; font-weight: 900; font-variation-settings: 'wdth' 64;">Copies</h2>
+          <div role="group" aria-label="Filter copies" style="display: flex; gap: 8px;">
+            <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+              <button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid {{f.border}}; background: {{f.bg}}; color: {{f.color}}; font-family: 'Anybody', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer;">{{f.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{paused}}" hint-placeholder-val="{{false}}">
+          <p style="margin: 0 0 8px; padding: 14px 18px; border-radius: 20px; background: rgba(255,138,115,.12); color: #ECE9F3;">Paused. Swing's new swaps are skipped until you resume. Your funds stay in your vault.</p>
+        </sc-if>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+          <div class="{{r.cls}}" style="padding: 14px 8px; border-bottom: 1px solid #3A3460; display: flex; flex-direction: column; gap: 6px; border-radius: 12px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+              <span style="width: 64px; color: #A9A3C2;">{{r.time}}</span>
+              <span style="width: 44px; font-weight: 800;">They</span>
+              <span>swapped <strong>{{r.tIn}}</strong> for <strong>{{r.tOut}}</strong></span>
+              <a href="#" style="margin-left: auto; font-size: 14px;">Their tx</a>
+            </div>
+            <sc-if value="{{r.waiting}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; align-items: center; gap: 12px; color: #A9A3C2;">
+                <span style="width: 44px; font-weight: 800; color: #A897FF;">You</span>
+                <span class="rt-live" aria-hidden="true"></span>
+                <span>Copying through Reactive…</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{r.ready}}" hint-placeholder-val="{{true}}">
+            <div class="rt-echo" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-left: {{r.indent}}; color: #A897FF;">
+              <span style="width: 44px; font-weight: 800;">You</span>
+              <sc-if value="{{r.filled}}" hint-placeholder-val="{{true}}">
+                <span>swapped <strong>{{r.yIn}}</strong> for <strong>{{r.yOut}}</strong></span>
+              </sc-if>
+              <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: {{r.chipBg}}; color: {{r.chipFg}}; font-weight: 800; font-size: 14px;">{{r.lag}}</span>
+              <span style="font-weight: 800; color: {{r.statusColor}};">{{r.status}}</span>
+              <span style="color: #A9A3C2;">{{r.note}}</span>
+              <a href="#" style="margin-left: auto; font-size: 14px;">{{r.link}}</a>
+            </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </section>
+
+      <aside style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+        <section aria-labelledby="vault" style="background: #231E40; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;">
+            <h2 id="vault" style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800;">Your vault</h2>
+            <span style="font-size: 14px; color: #A9A3C2;">0xc4e8…91a2</span>
+          </div>
+          <dl style="margin: 0; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #3A3460;"><dt style="color: #A9A3C2;">WETH</dt><dd style="margin: 0; font-weight: 800;">0.1247</dd></div>
+            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #3A3460;"><dt style="color: #A9A3C2;">mUSDC</dt><dd style="margin: 0; font-weight: 800;">742.60</dd></div>
+          </dl>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+            <button type="button" style="height: 48px; border-radius: 999px; border: 1.5px solid #ECE9F3; background: transparent; color: #ECE9F3; font-family: 'Anybody', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer;">Add funds</button>
+            <button type="button" style="height: 48px; border-radius: 999px; border: 1.5px solid #ECE9F3; background: transparent; color: #ECE9F3; font-family: 'Anybody', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer;">Withdraw</button>
+          </div>
+          <span style="font-size: 14px; line-height: 20px; color: #A9A3C2;">Only you can withdraw, any time, even while paused.</span>
+        </section>
+
+        <section aria-labelledby="gas" style="background: #231E40; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;">
+            <h2 id="gas" style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800;">Gas tank</h2>
+            <span style="font-size: 14px; color: #A9A3C2;">{{tankEth}} ETH</span>
+          </div>
+          <div style="height: 12px; border-radius: 999px; background: #120F24; overflow: hidden;"><span style="display: block; height: 100%; width: {{tankW}}; background: #EDF25C; border-radius: 999px; transition: width .4s;"></span></div>
+          <span style="font-weight: 800;">About {{copiesLeft}} copies left</span>
+          <span style="font-size: 14px; line-height: 20px; color: #A9A3C2;">Each copy's callback is paid from here. Copies stop if it runs out, so top up before it does.</span>
+          <button type="button" style="height: 48px; border-radius: 999px; border: 0; background: #EDF25C; color: #17132E; font-family: 'Anybody', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer;">Top up gas</button>
+        </section>
+
+        <section aria-labelledby="lim" style="background: #231E40; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;">
+            <h2 id="lim" style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800;">Limits: Balanced</h2>
+            <a href="Follow.dc.html" style="font-weight: 700;">Edit</a>
+          </div>
+          <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px;">
+            <div><dt style="font-size: 13px; color: #A9A3C2;">Share of their size</dt><dd style="margin: 0; font-weight: 800;">10%</dd></div>
+            <div><dt style="font-size: 13px; color: #A9A3C2;">Max slippage</dt><dd style="margin: 0; font-weight: 800;">1.0%</dd></div>
+            <div><dt style="font-size: 13px; color: #A9A3C2;">Wait between copies</dt><dd style="margin: 0; font-weight: 800;">60 s</dd></div>
+            <div><dt style="font-size: 13px; color: #A9A3C2;">Spent today</dt><dd style="margin: 0; font-weight: 800;">420 of 1,000 mUSDC</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: true, pausing: false, filter: 'all', extra: [], tick: 0, tank: 0.0118 };
+  }
+  componentDidMount() {
+    var self = this;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    var pool = [
+      ['0.28 WETH', '804 mUSDC', '0.028 WETH', '80.3 mUSDC', 1200, true, '0.1% slip'],
+      ['700 mUSDC', '0.24 WETH', '70 mUSDC', '0.0243 WETH', 1300, true, '0.2% slip'],
+      ['0.35 WETH', '1,004 mUSDC', '', '', 1100, false, 'wait between copies: 22 s left']
+    ];
+    this.timer = setInterval(function () {
+      var s = self.state, p = pool[s.tick % pool.length];
+      var t = new Date(); var hh = ('0' + t.getHours()).slice(-2), mm = ('0' + t.getMinutes()).slice(-2), ss = ('0' + t.getSeconds()).slice(-2);
+      var row = { id: s.tick, time: hh + ':' + mm + ':' + ss, tIn: p[0], tOut: p[1], yIn: p[2], yOut: p[3], lagMs: p[4], filled: s.on && p[5], note: s.on ? p[6] : 'paused', fresh: true, ready: false };
+      self.setState({ extra: [row].concat(s.extra).slice(0, 4), tick: s.tick + 1 });
+      setTimeout(function () {
+        self.setState({
+          extra: self.state.extra.map(function (x) { return x.id === row.id ? Object.assign({}, x, { ready: true }) : x; }),
+          tank: Math.max(0.002, self.state.tank - (row.filled ? 0.00008 : 0.00006))
+        });
+      }, row.lagMs);
+    }, 7000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.pt); }
+  renderVals() {
+    var self = this, st = this.state;
+    var base = [
+      { time: '14:21:07', tIn: '0.30 WETH', tOut: '861 mUSDC', yIn: '0.030 WETH', yOut: '86.0 mUSDC', lagMs: 1200, filled: true, note: '0.2% slip' },
+      { time: '14:18:02', tIn: '1,200 mUSDC', tOut: '0.42 WETH', yIn: '120 mUSDC', yOut: '0.0419 WETH', lagMs: 1300, filled: true, note: '0.2% slip' },
+      { time: '14:15:11', tIn: '0.25 WETH', tOut: '716 mUSDC', yIn: '0.025 WETH', yOut: '71.5 mUSDC', lagMs: 1100, filled: true, note: '0.1% slip' },
+      { time: '14:12:04', tIn: '900 mUSDC', tOut: '0.31 WETH', yIn: '', yOut: '', lagMs: 1500, filled: false, note: 'slippage 1.4% is above your 1.0% limit' },
+      { time: '14:09:10', tIn: '0.40 WETH', tOut: '1,146 mUSDC', yIn: '0.040 WETH', yOut: '114.4 mUSDC', lagMs: 1200, filled: true, note: '0.3% slip' }
+    ];
+    var all = st.extra.concat(base);
+    var rows = all.filter(function (r) { return st.filter === 'all' || (st.filter === 'filled' ? r.filled : !r.filled); }).map(function (r) {
+      return {
+        time: r.time, tIn: r.tIn, tOut: r.tOut, yIn: r.yIn, yOut: r.yOut, filled: r.filled,
+        indent: Math.min(160, r.lagMs / 100 * 8) + 'px',
+        lag: '+' + (r.lagMs / 1000).toFixed(1) + ' s',
+        chipBg: r.filled ? '#EDF25C' : '#5A3FF0', chipFg: r.filled ? '#17132E' : '#FFFFFF',
+        status: r.filled ? 'Filled' : 'Skipped', statusColor: r.filled ? '#4FD08E' : '#FF8A73',
+        note: r.note, link: r.filled ? 'Your tx' : 'Details', cls: r.fresh ? 'rt-new' : '',
+        ready: r.ready !== false, waiting: r.ready === false
+      };
+    });
+    var mkF = function (k, label) {
+      var on = st.filter === k;
+      return { label: label, pressed: on ? 'true' : 'false', border: on ? '#A897FF' : '#3A3460', bg: on ? 'rgba(90,63,240,.22)' : 'transparent', color: on ? '#ECE9F3' : '#A9A3C2', pick: function () { self.setState({ filter: k }); } };
+    };
+    var filledN = all.filter(function (r) { return r.filled; }).length, on = st.on;
+    return {
+      rows: rows,
+      filters: [mkF('all', 'All'), mkF('filled', 'Filled'), mkF('skipped', 'Skipped')],
+      copied: String(19 + filledN), skipped: String(3 + all.length - filledN),
+      tankEth: st.tank.toFixed(4), tankW: Math.min(100, st.tank / 0.03 * 100).toFixed(1) + '%',
+      copiesLeft: String(Math.floor(st.tank / 0.00008)),
+      paused: !on,
+      status: on ? 'Watching 0x3b9c…e104 for swaps' : (st.pausing ? 'Pausing on-chain' : 'Paused'),
+      liveClass: on ? '' : 'off',
+      onStr: on ? 'true' : 'false',
+      toggleLabel: on ? 'Copying' : (st.pausing ? 'Pausing' : 'Paused'),
+      trackBg: on ? '#5A3FF0' : '#120F24', trackBorder: on ? '#A897FF' : '#6E6890',
+      knobLeft: on ? '25px' : '3px', knobBg: on ? '#FFFFFF' : '#A9A3C2',
+      toggle: function () {
+        var next = !self.state.on;
+        self.setState({ on: next, pausing: !next });
+        clearTimeout(self.pt);
+        if (!next) self.pt = setTimeout(function () { self.setState({ pausing: false }); }, 900);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

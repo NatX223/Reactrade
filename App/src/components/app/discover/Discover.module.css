@@ -1,0 +1,299 @@
+/* Element + class so it wins over ui.main regardless of stylesheet order. */
+main.main {
+  padding-top: 56px;
+  gap: 56px;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+  gap: var(--space-8) 64px;
+  align-items: end;
+}
+
+.headline {
+  position: relative;
+  margin: 0;
+  font-size: clamp(56px, 6vw, 88px);
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  font-variation-settings: "wdth" 62;
+}
+.headlineEcho {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--echo);
+  white-space: nowrap;
+}
+.headlineEcho2 {
+  transform: translate(0.09em, 0.06em);
+  opacity: 0.4;
+  font-variation-settings: "wdth" 82;
+}
+.headlineEcho1 {
+  transform: translate(0.045em, 0.03em);
+  opacity: 0.75;
+  font-variation-settings: "wdth" 72;
+}
+.headlineSolid {
+  position: relative;
+  display: block;
+  white-space: nowrap;
+}
+
+.lead {
+  margin: 0;
+  max-width: 520px;
+  font-size: 19px;
+  line-height: 30px;
+  color: var(--ink-muted);
+}
+
+/* Lookup */
+.lookup {
+  background: var(--raised);
+  border-radius: var(--radius-panel);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lookupLabel {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 800;
+  font-variation-settings: "wdth" 90;
+}
+.lookupForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.lookupInput {
+  flex: 1 1 420px;
+  min-width: 0;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0 22px;
+  background: var(--sunken);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-family: var(--font-family-display);
+  font-size: 16px;
+  font-variation-settings: "wdth" 90;
+}
+.lookupInput[aria-invalid="true"] {
+  border-color: var(--loss);
+}
+.lookupInput::placeholder {
+  color: var(--ink-muted);
+}
+.lookupButton {
+  height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--pollen);
+  color: var(--on-pollen);
+  font-family: var(--font-family-display);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.result,
+.result:hover {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 14px 18px;
+  border-radius: var(--radius-field);
+  background: var(--ground);
+  color: var(--ink);
+  text-decoration: none;
+}
+.result:hover {
+  background: var(--raised-hover);
+}
+.resultOpen {
+  margin-left: auto;
+  color: var(--echo-ink);
+  font-weight: 700;
+}
+
+/* Demo trader cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--raised);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-panel);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition:
+    border-color 0.18s,
+    transform 0.18s;
+}
+.card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cardName {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 900;
+  font-variation-settings: "wdth" 70;
+}
+.cardAddr {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.cardTag {
+  margin-left: auto;
+  align-self: flex-start;
+}
+.cardBlurb {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 22px;
+}
+.cardStats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px var(--space-4);
+}
+.cardStats dt {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.cardStats dd {
+  margin: 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 800;
+}
+.echoValue {
+  color: var(--echo-ink);
+}
+.cardLink,
+.cardLink:hover {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.sectionLead {
+  margin: 0;
+  max-width: 560px;
+  color: var(--ink-muted);
+}
+
+.h2 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 900;
+  font-variation-settings: "wdth" 64;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Leaderboard */
+.tableWrap {
+  background: var(--raised);
+  border-radius: var(--radius-panel);
+  padding: 8px 0;
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.table th {
+  padding: 14px 12px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+.table td {
+  padding: 16px 12px;
+}
+.table th:first-child,
+.table td:first-child {
+  padding-left: 28px;
+}
+.table th:last-child,
+.table td:last-child {
+  padding-right: 28px;
+}
+.table tbody tr {
+  border-top: 1px solid var(--line);
+}
+.table tbody tr:hover {
+  background: var(--raised-hover);
+}
+.num {
+  text-align: right !important;
+  font-weight: 700;
+}
+.rank {
+  font-weight: 900;
+  font-size: 20px;
+  font-variation-settings: "wdth" 70;
+  color: var(--ink-muted);
+}
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.whoAddr {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+.lastCol {
+  text-align: right !important;
+  color: var(--ink-muted);
+}
+.viewCol {
+  text-align: right !important;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}

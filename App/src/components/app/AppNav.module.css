@@ -1,0 +1,135 @@
+.header {
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  max-width: 1360px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 14px var(--space-8);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 36px;
+}
+
+.wordmark,
+.wordmark:hover {
+  position: relative;
+  display: inline-block;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 900;
+  font-variation-settings: "wdth" 70;
+  text-decoration: none;
+}
+.wordmarkEcho {
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  color: var(--echo);
+  opacity: 0.7;
+  font-variation-settings: "wdth" 82;
+  white-space: nowrap;
+}
+.wordmarkSolid {
+  position: relative;
+}
+
+.tabs {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.tab,
+.tab:hover {
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tab[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--pollen);
+}
+
+.right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.network {
+  border: 1.5px solid var(--line);
+  color: var(--ink-muted);
+  background: transparent;
+  font-family: var(--font-family-display);
+}
+button.network {
+  cursor: pointer;
+  border-color: var(--loss);
+  color: var(--loss);
+  font-weight: 700;
+}
+.gasPill {
+  background: var(--raised);
+  font-weight: 700;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  flex: none;
+}
+
+.account {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: var(--raised);
+  color: var(--ink);
+  font-family: var(--font-family-display);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* The same pill, sized up for the not-connected panels. */
+.account.connectLarge {
+  height: 56px;
+  padding: 0 28px;
+  background: var(--pollen);
+  color: var(--on-pollen);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .nav {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+  .right {
+    margin-left: 0;
+  }
+}

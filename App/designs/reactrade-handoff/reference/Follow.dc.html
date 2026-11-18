@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reactrade: Copy Swing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&display=swap">
+<style>
+body{margin:0;background:#17132E}
+a{color:#A897FF}a:hover{color:#C9BEFF}
+:focus-visible{outline:2px solid #A897FF;outline-offset:3px}
+.rt-range{width:100%;accent-color:#A897FF}
+.rt-preset{transition:border-color .18s, background .18s, transform .18s}
+.rt-preset:hover{transform:translateY(-2px)}
+.rt-cta{transition:box-shadow .18s cubic-bezier(.2,.7,.2,1), transform .18s cubic-bezier(.2,.7,.2,1)}
+.rt-cta:hover{box-shadow:4px 4px 0 0 #5A3FF0;transform:translate(-2px,-2px);color:#17132E}
+.rt-field{height:48px;box-sizing:border-box;padding:0 16px;background:#120F24;border:1.5px solid #6E6890;border-radius:16px;color:#ECE9F3;font-family:'Anybody',sans-serif;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;width:100%}
+@media (prefers-reduced-motion:reduce){.rt-preset,.rt-cta{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #17132E; color: #ECE9F3; font-family: 'Anybody', system-ui, sans-serif; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; overflow-x: clip;">
+
+  <header style="border-bottom: 1px solid #3A3460;">
+    <nav aria-label="Main" style="max-width: 1360px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px;">
+      <a href="Main.dc.html" style="position: relative; display: inline-block; color: #ECE9F3; font-size: 22px; line-height: 28px; font-weight: 900; font-variation-settings: 'wdth' 70; text-decoration: none;">
+        <span aria-hidden="true" style="position: absolute; left: 3px; top: 2px; color: #5A3FF0; opacity: .7; font-variation-settings: 'wdth' 82; white-space: nowrap;">Reactrade</span>
+        <span style="position: relative;">Reactrade</span>
+      </a>
+      <div style="display: flex; gap: 28px; font-size: 15px; font-weight: 700;">
+        <a href="Main.dc.html" aria-current="page" style="color: #ECE9F3; text-decoration: none; padding: 6px 0; border-bottom: 2px solid #EDF25C;">Discover</a>
+        <a href="Activity.dc.html" style="color: #A9A3C2; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent;">Your copy</a>
+      </div>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #3A3460; font-size: 14px; color: #A9A3C2;"><span style="width: 8px; height: 8px; border-radius: 999px; background: #4FD08E;"></span>Base Sepolia</span>
+        <button type="button" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #231E40; color: #ECE9F3; font-family: 'Anybody', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer;">0x71C2…3f2A</button>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width: 1360px; margin: 0 auto; padding: 32px 32px 96px; display: flex; flex-direction: column; gap: 28px;">
+    <a href="Trader.dc.html" style="align-self: flex-start; font-weight: 700; text-decoration: none;">Back to Swing</a>
+    <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+      <span style="position: relative; width: 60px; height: 54px; flex: none;" aria-hidden="true">
+        <span style="position: absolute; left: 16px; top: 10px; width: 44px; height: 44px; border-radius: 999px; background: #5A3FF0; opacity: .3;"></span>
+        <span style="position: absolute; left: 8px; top: 5px; width: 44px; height: 44px; border-radius: 999px; background: #5A3FF0; opacity: .6;"></span>
+        <span style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 999px; background: #EDF25C;"></span>
+      </span>
+      <h1 style="margin: 0; font-size: 56px; line-height: 56px; font-weight: 900; font-variation-settings: 'wdth' 62;">Copy Swing</h1>
+      <span style="color: #A9A3C2;">0x3b9c…e104</span>
+    </div>
+
+    <form onSubmit="{{prevent}}" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+      <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
+
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px;">
+          <legend style="padding: 0; margin-bottom: 14px; font-size: 28px; line-height: 32px; font-weight: 900; font-variation-settings: 'wdth' 64;">How closely to copy</legend>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px;">
+            <sc-for list="{{presets}}" as="p" hint-placeholder-count="3">
+              <button type="button" class="rt-preset" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="text-align: left; padding: 20px; border-radius: 28px; border: 2px solid {{p.border}}; background: {{p.bg}}; color: #ECE9F3; font-family: 'Anybody', sans-serif; cursor: pointer; display: flex; flex-direction: column; gap: 10px;">
+                <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                  <span style="font-size: 22px; line-height: 26px; font-weight: 900; font-variation-settings: 'wdth' 70;">{{p.name}}</span>
+                  <span style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 999px; border: 2px solid {{p.dotBorder}}; background: {{p.dot}};" aria-hidden="true"></span>
+                </span>
+                <span style="font-size: 15px; line-height: 22px; color: #A9A3C2;">{{p.blurb}}</span>
+                <span style="font-size: 15px; line-height: 22px; font-weight: 700;">{{p.size}}% of their size, {{p.slip}}% max slippage</span>
+              </button>
+            </sc-for>
+          </div>
+          <button type="button" aria-expanded="{{advOpenStr}}" onClick="{{toggleAdv}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #6E6890; background: transparent; color: #ECE9F3; font-family: 'Anybody', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer;">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="transform: rotate({{chev}}); transition: transform .18s;"><path d="M3 5l4 4 4-4" fill="none" stroke="#ECE9F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Advanced limits{{customTag}}
+          </button>
+          <sc-if value="{{advOpen}}" hint-placeholder-val="{{false}}">
+            <div style="background: #231E40; border-radius: 28px; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 18px 20px;">
+              <div style="display: flex; flex-direction: column; gap: 8px;"><label for="f-size" style="font-size: 14px; color: #A9A3C2;">Share of their size (%)</label><input id="f-size" class="rt-field" type="text" inputmode="decimal" value="{{v.size}}" onChange="{{set.size}}"></div>
+              <div style="display: flex; flex-direction: column; gap: 8px;"><label for="f-slip" style="font-size: 14px; color: #A9A3C2;">Max slippage (%)</label><input id="f-slip" class="rt-field" type="text" inputmode="decimal" value="{{v.slip}}" onChange="{{set.slip}}"></div>
+              <div style="display: flex; flex-direction: column; gap: 8px;"><label for="f-cool" style="font-size: 14px; color: #A9A3C2;">Wait between copies (s)</label><input id="f-cool" class="rt-field" type="text" inputmode="numeric" value="{{v.cool}}" onChange="{{set.cool}}"></div>
+              <div style="display: flex; flex-direction: column; gap: 8px;"><label for="f-trade" style="font-size: 14px; color: #A9A3C2;">Per trade, up to (mUSDC)</label><input id="f-trade" class="rt-field" type="text" inputmode="decimal" value="{{v.perTrade}}" onChange="{{set.perTrade}}"></div>
+              <div style="display: flex; flex-direction: column; gap: 8px;"><label for="f-day" style="font-size: 14px; color: #A9A3C2;">Per day, up to (mUSDC)</label><input id="f-day" class="rt-field" type="text" inputmode="decimal" value="{{v.perDay}}" onChange="{{set.perDay}}"></div>
+              <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px;">
+                <legend style="padding: 0; margin-bottom: 8px; font-size: 14px; color: #A9A3C2;">Tokens it may trade</legend>
+                <label style="display: inline-flex; align-items: center; gap: 10px; font-weight: 700;"><input type="checkbox" checked="{{tokWeth}}" onChange="{{togWeth}}" style="width: 20px; height: 20px; accent-color: #A897FF;">WETH</label>
+                <label style="display: inline-flex; align-items: center; gap: 10px; font-weight: 700;"><input type="checkbox" checked="{{tokUsdc}}" onChange="{{togUsdc}}" style="width: 20px; height: 20px; accent-color: #A897FF;">mUSDC</label>
+              </fieldset>
+            </div>
+          </sc-if>
+        </fieldset>
+
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 16px;">
+          <legend style="padding: 0; margin-bottom: 14px; font-size: 28px; line-height: 32px; font-weight: 900; font-variation-settings: 'wdth' 64;">Fund your vault</legend>
+          <div style="background: #231E40; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;">
+              <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px;">
+                <label for="f-amt" style="font-size: 14px; color: #A9A3C2;">ETH to add (optional)</label>
+                <input id="f-amt" class="rt-field" type="text" inputmode="decimal" value="{{amount}}" onChange="{{setAmount}}" style="height: 56px; font-size: 22px;">
+              </div>
+              <span style="font-size: 14px; line-height: 20px; color: #A9A3C2; flex: 1 1 240px;">In your wallet: 0.248 ETH</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                <label for="f-split" style="font-size: 14px; color: #A9A3C2;">How much becomes gas for copies</label>
+                <span style="font-weight: 800;">{{gasPct}}%</span>
+              </div>
+              <input id="f-split" class="rt-range" type="range" min="5" max="50" step="5" value="{{gasPct}}" onChange="{{setGas}}">
+              <div style="display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #120F24;" aria-hidden="true">
+                <span style="width: {{tradeW}}; background: #A897FF;"></span>
+                <span style="width: {{gasW}}; background: #EDF25C;"></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 15px;">
+                <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 999px; background: #A897FF; margin-right: 8px;"></span>Trading: <strong>{{trading}} ETH</strong> as WETH</span>
+                <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 999px; background: #EDF25C; margin-right: 8px;"></span>Gas: <strong>{{gas}} ETH</strong></span>
+              </div>
+            </div>
+            <div style="border-radius: 20px; padding: 16px 18px; background: rgba(237,242,92,.12); display: flex; gap: 14px; align-items: flex-start;">
+              <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none; margin-top: 1px;"><circle cx="11" cy="11" r="9" fill="none" stroke="#EDF25C" stroke-width="1.8"></circle><path d="M11 6v6M11 15.5v.5" stroke="#EDF25C" stroke-width="2" stroke-linecap="round"></path></svg>
+              <p style="margin: 0; font-size: 15px; line-height: 22px;"><strong>Starter grant for new vaults:</strong> 0.003 ETH of gas and 1,000 mUSDC to test with, from Reactrade. One per wallet, while the testnet pool lasts. You can follow with no ETH added.</p>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside style="flex: 1 1 380px; min-width: 0; background: #231E40; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 22px;">
+        <h2 style="margin: 0; font-size: 28px; line-height: 32px; font-weight: 900; font-variation-settings: 'wdth' 64;">In one transaction</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 28px;">You'll copy Swing at <strong>{{v.size}}%</strong> of their size, skip anything that slips more than <strong>{{v.slip}}%</strong>, and spend at most <strong>{{v.perDay}} mUSDC</strong> a day.</p>
+        <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: #A9A3C2;">
+          <li>Create your vault. Only you can withdraw from it.</li>
+          <li>Add the starter grant: 0.003 ETH gas and 1,000 mUSDC.</li>
+          <li>Wrap {{trading}} ETH for trading and keep {{gas}} ETH as gas.</li>
+          <li>Start copying Swing.</li>
+        </ol>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; font-size: 14px; color: #A9A3C2;"><span>Gas tank after setup</span><span>{{tankEth}} ETH</span></div>
+          <div style="height: 10px; border-radius: 999px; background: #120F24; overflow: hidden;"><span style="display: block; height: 100%; width: {{tankW}}; background: #EDF25C; border-radius: 999px;"></span></div>
+          <span style="font-size: 15px; font-weight: 700;">About {{copies}} copies before you need to top up</span>
+        </div>
+        <a href="Activity.dc.html" class="rt-cta" style="display: inline-flex; justify-content: center; align-items: center; height: 56px; border-radius: 999px; background: #EDF25C; color: #17132E; font-size: 17px; font-weight: 800; text-decoration: none;">Create vault and start copying</a>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #A9A3C2;">Pause or unfollow any time. Withdraw any time, even while paused. The copy estimate assumes typical testnet callback gas.</p>
+      </aside>
+    </form>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { preset: 'balanced', custom: null, advOpen: false, amount: '0.10', gasPct: 10, weth: true, usdc: true };
+  }
+  renderVals() {
+    var self = this, st = this.state;
+    var P = {
+      careful: { name: 'Careful', blurb: 'Small copies, tight price limit. Good for a first try.', size: '5', slip: '0.5', cool: '120', perTrade: '100', perDay: '500' },
+      balanced: { name: 'Balanced', blurb: 'A tenth of their size. Most people start here.', size: '10', slip: '1.0', cool: '60', perTrade: '200', perDay: '1000' },
+      bold: { name: 'Bold', blurb: 'A quarter of their size and a looser price limit.', size: '25', slip: '2.0', cool: '30', perTrade: '500', perDay: '3000' }
+    };
+    var v = st.custom || P[st.preset];
+    var setter = function (key) {
+      return function (e) {
+        var base = Object.assign({}, self.state.custom || P[self.state.preset]);
+        base[key] = e.target.value;
+        self.setState({ custom: base, preset: 'custom' });
+      };
+    };
+    var amt = parseFloat(st.amount); if (!(amt >= 0)) amt = 0;
+    var gas = amt * st.gasPct / 100, trading = amt - gas, tank = gas + 0.003;
+    var fmt = function (x) { return x.toFixed(3); };
+    return {
+      prevent: function (e) { e.preventDefault(); },
+      presets: ['careful', 'balanced', 'bold'].map(function (k) {
+        var on = st.preset === k;
+        return Object.assign({}, P[k], {
+          pressed: on ? 'true' : 'false',
+          border: on ? '#A897FF' : '#3A3460',
+          bg: on ? 'rgba(90,63,240,.22)' : '#231E40',
+          dot: on ? '#A897FF' : 'transparent',
+          dotBorder: on ? '#A897FF' : '#6E6890',
+          pick: function () { self.setState({ preset: k, custom: null }); }
+        });
+      }),
+      v: v,
+      set: { size: setter('size'), slip: setter('slip'), cool: setter('cool'), perTrade: setter('perTrade'), perDay: setter('perDay') },
+      advOpen: st.advOpen,
+      advOpenStr: st.advOpen ? 'true' : 'false',
+      chev: st.advOpen ? '180deg' : '0deg',
+      customTag: st.preset === 'custom' ? ' (custom)' : '',
+      toggleAdv: function () { self.setState({ advOpen: !self.state.advOpen }); },
+      tokWeth: st.weth, tokUsdc: st.usdc,
+      togWeth: function () { self.setState({ weth: !self.state.weth }); },
+      togUsdc: function () { self.setState({ usdc: !self.state.usdc }); },
+      amount: st.amount,
+      setAmount: function (e) { self.setState({ amount: e.target.value }); },
+      gasPct: st.gasPct,
+      setGas: function (e) { self.setState({ gasPct: Number(e.target.value) }); },
+      tradeW: (100 - st.gasPct) + '%', gasW: st.gasPct + '%',
+      trading: fmt(trading), gas: fmt(gas), tankEth: fmt(tank),
+      tankW: Math.min(100, tank / 0.03 * 100).toFixed(1) + '%',
+      copies: Math.round(tank / 0.00008).toLocaleString('en-US')
+    };
+  }
+}
+</script>
+</body>
+</html>

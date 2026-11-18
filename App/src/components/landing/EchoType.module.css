@@ -1,0 +1,88 @@
+.root {
+  position: relative;
+  margin: 0;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+}
+
+.ink {
+  --solid-color: var(--ink);
+  --layer-color: var(--echo);
+}
+
+.onViolet {
+  --solid-color: var(--on-echo);
+  --layer-color: var(--on-echo);
+}
+
+.solid {
+  position: relative;
+  display: block;
+  white-space: nowrap;
+  color: var(--solid-color);
+}
+
+.echo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  color: var(--layer-color);
+  pointer-events: none;
+  user-select: none;
+}
+
+.echoStatic {
+  display: block;
+  opacity: var(--o);
+}
+
+.echoIn {
+  display: block;
+  animation: echo-in 1s var(--ease-out) both;
+}
+.d1 {
+  animation-delay: 0.45s;
+}
+.d2 {
+  animation-delay: 0.85s;
+}
+.d3 {
+  animation-delay: 1.3s;
+}
+
+@keyframes echo-in {
+  from {
+    opacity: 0;
+    transform: translateX(-0.12em);
+  }
+  to {
+    opacity: var(--o);
+    transform: none;
+  }
+}
+
+.solidIn {
+  animation: solid-in 0.7s var(--ease-out) both;
+}
+
+@keyframes solid-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.15em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .echoIn,
+  .solidIn {
+    animation: none;
+  }
+  .echoIn {
+    opacity: var(--o);
+  }
+}

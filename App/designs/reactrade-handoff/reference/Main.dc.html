@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reactrade: Discover traders</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&display=swap">
+<style>
+body{margin:0;background:#17132E}
+a{color:#A897FF}a:hover{color:#C9BEFF}
+:focus-visible{outline:2px solid #A897FF;outline-offset:3px}
+.rt-live{position:relative;display:inline-block;width:8px;height:8px;border-radius:999px;background:#ECE9F3}
+.rt-live::after{content:"";position:absolute;inset:0;border-radius:999px;border:1.5px solid #A897FF;animation:rt-ring 1.8s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes rt-ring{from{transform:scale(1);opacity:.8}to{transform:scale(3.4);opacity:0}}
+.rt-card{transition:border-color .18s, transform .18s}
+.rt-card:hover{border-color:#6E6890;transform:translateY(-2px)}
+.rt-row:hover{background:#2A2450}
+@media (prefers-reduced-motion:reduce){.rt-live::after{animation:none}.rt-card{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #17132E; color: #ECE9F3; font-family: 'Anybody', system-ui, sans-serif; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; overflow-x: clip;">
+
+  <header style="border-bottom: 1px solid #3A3460;">
+    <nav aria-label="Main" style="max-width: 1360px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px;">
+      <a href="Main.dc.html" style="position: relative; display: inline-block; color: #ECE9F3; font-size: 22px; line-height: 28px; font-weight: 900; font-variation-settings: 'wdth' 70; text-decoration: none;">
+        <span aria-hidden="true" style="position: absolute; left: 3px; top: 2px; color: #5A3FF0; opacity: .7; font-variation-settings: 'wdth' 82; white-space: nowrap;">Reactrade</span>
+        <span style="position: relative;">Reactrade</span>
+      </a>
+      <div style="display: flex; gap: 28px; font-size: 15px; font-weight: 700;">
+        <a href="Main.dc.html" aria-current="page" style="color: #ECE9F3; text-decoration: none; padding: 6px 0; border-bottom: 2px solid #EDF25C;">Discover</a>
+        <a href="Activity.dc.html" style="color: #A9A3C2; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent;">Your copy</a>
+      </div>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #3A3460; font-size: 14px; color: #A9A3C2;"><span style="width: 8px; height: 8px; border-radius: 999px; background: #4FD08E;"></span>Base Sepolia</span>
+        <button type="button" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #231E40; color: #ECE9F3; font-family: 'Anybody', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer;">0x71C2…3f2A</button>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width: 1360px; margin: 0 auto; padding: 56px 32px 96px; display: flex; flex-direction: column; gap: 56px;">
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 32px 64px; align-items: end;">
+      <h1 style="position: relative; margin: 0; font-size: clamp(56px, 6vw, 88px); line-height: .9; font-weight: 900; letter-spacing: -0.01em; font-variation-settings: 'wdth' 62;">
+        <span aria-hidden="true" style="position: absolute; left: 0; top: 0; transform: translate(.09em, .06em); color: #5A3FF0; opacity: .4; font-variation-settings: 'wdth' 82; white-space: nowrap;">Pick a wallet<br>to echo.</span>
+        <span aria-hidden="true" style="position: absolute; left: 0; top: 0; transform: translate(.045em, .03em); color: #5A3FF0; opacity: .75; font-variation-settings: 'wdth' 72; white-space: nowrap;">Pick a wallet<br>to echo.</span>
+        <span style="position: relative; display: block; white-space: nowrap;">Pick a wallet<br>to echo.</span>
+      </h1>
+      <p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 30px; color: #A9A3C2;">Paste any address, or start with a demo trader. Demo traders swap every few minutes, so you can follow one and watch your first copy land.</p>
+    </section>
+
+    <section aria-labelledby="lookup" style="background: #231E40; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+      <label id="lookup" for="addr" style="font-size: 20px; line-height: 26px; font-weight: 800; font-variation-settings: 'wdth' 90;">Paste any wallet</label>
+      <form onSubmit="{{prevent}}" style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <input id="addr" type="text" placeholder="0x…" value="{{addr}}" onChange="{{setAddr}}" style="flex: 1 1 420px; min-width: 0; height: 56px; box-sizing: border-box; padding: 0 22px; background: #120F24; border: 1.5px solid {{fieldBorder}}; border-radius: 999px; color: #ECE9F3; font-family: 'Anybody', sans-serif; font-size: 16px; font-variation-settings: 'wdth' 90;">
+        <button type="submit" style="height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: #EDF25C; color: #17132E; font-family: 'Anybody', sans-serif; font-size: 16px; font-weight: 800; cursor: pointer;">Look up</button>
+      </form>
+      <sc-if value="{{showHelp}}" hint-placeholder-val="{{true}}">
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #A9A3C2;">Any Base Sepolia wallet. Reactrade copies its single-hop Uniswap v3 swaps on supported pairs.</p>
+      </sc-if>
+      <sc-if value="{{showError}}" hint-placeholder-val="{{false}}">
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #FF8A73;">That isn't a wallet address. It starts with 0x and has 42 characters.</p>
+      </sc-if>
+      <sc-if value="{{showResult}}" hint-placeholder-val="{{false}}">
+        <a href="Trader.dc.html" class="rt-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 16px; background: #17132E; color: #ECE9F3; text-decoration: none;">
+          <span style="position: relative; width: 36px; height: 36px; flex: none;" aria-hidden="true">
+            <span style="position: absolute; left: 8px; top: 6px; width: 28px; height: 28px; border-radius: 999px; background: #5A3FF0; opacity: .5;"></span>
+            <span style="position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 999px; background: #A9A3C2;"></span>
+          </span>
+          <span style="font-weight: 800;">{{shortAddr}}</span>
+          <span style="color: #A9A3C2;">9 swaps in the last day, 2 people copying</span>
+          <span style="margin-left: auto; color: #A897FF; font-weight: 700;">Open trader</span>
+        </a>
+      </sc-if>
+    </section>
+
+    <section aria-labelledby="demo" style="display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px;">
+        <h2 id="demo" style="margin: 0; font-size: 36px; line-height: 40px; font-weight: 900; font-variation-settings: 'wdth' 64;">Demo traders</h2>
+        <p style="margin: 0; max-width: 560px; color: #A9A3C2;">Reactrade's own scripted wallets. They swap WETH and mUSDC on a schedule so there's always something to copy.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px;">
+        <sc-for list="{{demo}}" as="t" hint-placeholder-count="3">
+          <article class="rt-card" style="background: #231E40; border: 1.5px solid #3A3460; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <span style="position: relative; width: 52px; height: 48px; flex: none;" aria-hidden="true">
+                <span style="position: absolute; left: 14px; top: 8px; width: 38px; height: 38px; border-radius: 999px; background: #5A3FF0; opacity: .3;"></span>
+                <span style="position: absolute; left: 7px; top: 4px; width: 38px; height: 38px; border-radius: 999px; background: #5A3FF0; opacity: .6;"></span>
+                <span style="position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 999px; background: {{t.color}};"></span>
+              </span>
+              <div style="display: flex; flex-direction: column; min-width: 0;">
+                <span style="font-size: 24px; line-height: 28px; font-weight: 900; font-variation-settings: 'wdth' 70;">{{t.name}}</span>
+                <span style="font-size: 14px; color: #A9A3C2;">{{t.addr}}</span>
+              </div>
+              <span style="margin-left: auto; align-self: flex-start; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #6E6890; font-size: 13px; line-height: 16px; color: #A9A3C2; white-space: nowrap;">Demo trader</span>
+            </div>
+            <p style="margin: 0; color: #A9A3C2; font-size: 15px; line-height: 22px;">{{t.style}}</p>
+            <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px;">
+              <div><dt style="font-size: 14px; color: #A9A3C2;">Trades every</dt><dd style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 800;">{{t.every}}</dd></div>
+              <div><dt style="font-size: 14px; color: #A9A3C2;">Last swap</dt><dd style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 800;">{{t.last}}</dd></div>
+              <div><dt style="font-size: 14px; color: #A9A3C2;">People copying</dt><dd style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 800;">{{t.followers}}</dd></div>
+              <div><dt style="font-size: 14px; color: #A9A3C2;">Median echo</dt><dd style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 800; color: #A897FF;">{{t.echo}}</dd></div>
+            </dl>
+            <a href="Trader.dc.html" style="display: inline-flex; justify-content: center; align-items: center; height: 48px; border-radius: 999px; border: 1.5px solid #ECE9F3; color: #ECE9F3; font-weight: 800; text-decoration: none;">View {{t.name}}</a>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-labelledby="most" style="display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px;">
+        <h2 id="most" style="margin: 0; font-size: 36px; line-height: 40px; font-weight: 900; font-variation-settings: 'wdth' 64;">Most copied</h2>
+        <p style="margin: 0; color: #A9A3C2;">Ranked by people copying them on Reactrade right now.</p>
+      </div>
+      <div style="background: #231E40; border-radius: 28px; padding: 8px 0; overflow-x: auto;">
+        <table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 16px;">
+          <thead>
+            <tr style="color: #A9A3C2; font-size: 14px; text-align: left;">
+              <th scope="col" style="padding: 14px 28px; font-weight: 600;">Rank</th>
+              <th scope="col" style="padding: 14px 12px; font-weight: 600;">Trader</th>
+              <th scope="col" style="padding: 14px 12px; font-weight: 600; text-align: right;">People copying</th>
+              <th scope="col" style="padding: 14px 12px; font-weight: 600; text-align: right;">Copies made</th>
+              <th scope="col" style="padding: 14px 12px; font-weight: 600; text-align: right;">Median echo</th>
+              <th scope="col" style="padding: 14px 12px; font-weight: 600; text-align: right;">Last swap</th>
+              <th scope="col" style="padding: 14px 28px;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Open</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{board}}" as="r" hint-placeholder-count="5">
+              <tr class="rt-row" style="border-top: 1px solid #3A3460;">
+                <td style="padding: 16px 28px; font-weight: 900; font-size: 20px; font-variation-settings: 'wdth' 70; color: #A9A3C2;">{{r.rank}}</td>
+                <td style="padding: 16px 12px;">
+                  <span style="display: inline-flex; align-items: center; gap: 12px;">
+                    <span style="font-weight: 800;">{{r.name}}</span>
+                    <span style="color: #A9A3C2; font-size: 14px;">{{r.addr}}</span>
+                    <sc-if value="{{r.demo}}" hint-placeholder-val="{{false}}"><span style="padding: 2px 8px; border-radius: 999px; border: 1.5px solid #6E6890; font-size: 12px; line-height: 16px; color: #A9A3C2;">Demo trader</span></sc-if>
+                  </span>
+                </td>
+                <td style="padding: 16px 12px; text-align: right; font-weight: 700;">{{r.followers}}</td>
+                <td style="padding: 16px 12px; text-align: right; font-weight: 700;">{{r.copies}}</td>
+                <td style="padding: 16px 12px; text-align: right; font-weight: 700; color: #A897FF;">{{r.echo}}</td>
+                <td style="padding: 16px 12px; text-align: right; color: #A9A3C2;">{{r.last}}</td>
+                <td style="padding: 16px 28px; text-align: right;"><a href="Trader.dc.html" style="font-weight: 700;">View</a></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1460}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { addr: '' }; }
+  renderVals() {
+    var self = this, a = (this.state.addr || '').trim();
+    var valid = /^0x[0-9a-fA-F]{40}$/.test(a);
+    return {
+      prevent: function (e) { e.preventDefault(); },
+      addr: this.state.addr,
+      setAddr: function (e) { self.setState({ addr: e.target.value }); },
+      showHelp: a.length === 0,
+      showError: a.length > 0 && !valid,
+      showResult: valid,
+      fieldBorder: a.length > 0 && !valid ? '#FF8A73' : '#6E6890',
+      shortAddr: valid ? a.slice(0, 6) + '…' + a.slice(-4) : '',
+      demo: [
+        { name: 'Steady', addr: '0x5e1a…09bc', color: '#ECE9F3', style: 'Small buys and sells of WETH, spaced out. Good for a calm first test.', every: '~5 min', last: '2 min ago', followers: '14', echo: '+1.3 s' },
+        { name: 'Swing', addr: '0x3b9c…e104', color: '#EDF25C', style: 'Rotates between WETH and mUSDC in medium sizes. The default pick.', every: '~3 min', last: '40 s ago', followers: '22', echo: '+1.2 s' },
+        { name: 'Scalper', addr: '0xa07d…7f31', color: '#A897FF', style: 'Many quick trades. Shows cooldowns and daily caps doing their job.', every: '~1 min', last: '12 s ago', followers: '9', echo: '+1.4 s' }
+      ],
+      board: [
+        { rank: '1', name: 'Swing', addr: '0x3b9c…e104', demo: true, followers: '22', copies: '1,284', echo: '+1.2 s', last: '40 s ago' },
+        { rank: '2', name: 'Steady', addr: '0x5e1a…09bc', demo: true, followers: '14', copies: '612', echo: '+1.3 s', last: '2 min ago' },
+        { rank: '3', name: '0x9f4e…c2d8', addr: '', demo: false, followers: '11', copies: '203', echo: '+1.3 s', last: '18 min ago' },
+        { rank: '4', name: 'Scalper', addr: '0xa07d…7f31', demo: true, followers: '9', copies: '2,019', echo: '+1.4 s', last: '12 s ago' },
+        { rank: '5', name: '0x41bb…8a60', addr: '', demo: false, followers: '4', copies: '57', echo: '+1.5 s', last: '1 h ago' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

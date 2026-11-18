@@ -1,0 +1,125 @@
+.hero {
+  min-height: min(100vh, 900px);
+  box-sizing: border-box;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--space-18) var(--space-8) 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-12);
+}
+
+.headline {
+  font-size: clamp(64px, 12.5vw, 196px);
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 40px 64px;
+  align-items: end;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 560px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 20px;
+  line-height: 31px;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.input {
+  flex: 1 1 260px;
+  min-width: 0;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0 22px;
+  background: var(--raised);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-family: var(--font-family-display);
+  font-size: 16px;
+  font-variation-settings: "wdth" 90;
+}
+.input::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+.follow {
+  --pill-bg: var(--ink);
+  height: 56px;
+  padding: 0 28px;
+  color: var(--ground);
+  font-weight: 800;
+  font-size: 16px;
+  font-variation-settings: "wdth" 90;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-self: start;
+  font-size: 16px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 112px auto;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.time {
+  font-weight: 700;
+}
+
+.yours {
+  color: var(--echo-ink);
+  animation: late 0.5s ease-out 1.3s both;
+}
+
+@keyframes late {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.note {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yours {
+    animation: none;
+  }
+}

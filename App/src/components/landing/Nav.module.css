@@ -1,0 +1,66 @@
+.nav {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-8);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.wordmark {
+  position: relative;
+  display: inline-block;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 900;
+  font-variation-settings: "wdth" 70;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.wordmark:hover {
+  color: var(--ink);
+}
+
+.wordmarkEcho {
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  color: var(--echo);
+  opacity: 0.45;
+  font-variation-settings: "wdth" 82;
+  white-space: nowrap;
+}
+
+.wordmarkSolid {
+  position: relative;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  font-size: 15px;
+}
+
+.link,
+.link:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.openApp,
+.openApp:hover {
+  --pill-bg: var(--ink);
+  height: 44px;
+  padding: 0 20px;
+  color: var(--ground);
+  font-weight: 700;
+}
