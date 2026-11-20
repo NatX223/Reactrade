@@ -21,6 +21,10 @@ interface ICopyReactive {
         uint256 amountOut
     );
     event CopyRequested(address indexed trader, address indexed vault, uint256 indexed originTxHash);
+    event VaultRegistered(address indexed trader, address indexed vault);
+    event VaultUnregistered(address indexed trader, address indexed vault);
+    /// More vaults follow this trader than one reactive tx can serve (900k gas cap); `skipped` got no callback.
+    event FollowerCapReached(address indexed trader, uint256 indexed originTxHash, uint256 skipped);
 
     // ── Core ───────────────────────────────────────────────────
     // react(LogRecord) comes from IReactive (reactive-lib-omni) and is the entry point for every log.
