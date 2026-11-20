@@ -26,6 +26,7 @@ enum SkipReason {
     NotFollowing,        // the vault no longer follows this trader
     TokenNotAllowed,     // tokenIn or tokenOut is not allowed in this vault
     NoPool,              // the factory has no Uniswap v3 pool fee for this pair
+    NotASwap,            // the counterparty isn't the official Uniswap v3 pool for this pair
     Cooldown,            // too soon after the last copy of this trader
     ZeroSize,            // sizeBps of the trader's amount rounds to zero
     PerTradeCap,         // the copy would exceed maxPerTrade (the vault clips to the cap first; this fires only if the cap is 0)
@@ -33,6 +34,4 @@ enum SkipReason {
     InsufficientBalance, // the vault doesn't hold enough tokenIn
     Slippage,            // the swap would fill worse than maxSlippageBps vs the trader's price
     SwapFailed           // the router reverted for another reason
-    NoPool,              // the factory has no Uniswap v3 pool fee for this pair
-    NotASwap,            // the counterparty isn't the official Uniswap v3 pool for this pair
 }
