@@ -7,8 +7,10 @@ import { echoIndent, EchoDisc, LagChip, LiveDot, Skeleton, StatTile } from "@/co
 import { FundSplit } from "@/components/app/copy/CopyScreen";
 import { ConnectPanel, NotCopyingPanel } from "@/components/app/StatePanel";
 import ui from "@/components/app/ui.module.css";
-import { useTx } from "@/components/app/useTx";
-import { EXPLORER, LOW_TANK_COPIES, TANK_BAR_FULL_WEI } from "@/lib/contracts";
+import { useTx, type TxStep } from "@/components/app/useTx";
+import { mockUsdcAbi, vaultAbi } from "@/lib/abis";
+import { EXPLORER, LOW_TANK_COPIES, TANK_BAR_FULL_WEI, TOKEN_ADDRESS } from "@/lib/contracts";
+// Results totals stay on mock data in every mode: they need the indexer.
 import { MOCK_RESULTS_BASE } from "@/lib/data/mock";
 import { traderProfile } from "@/lib/data";
 import {
@@ -29,7 +31,7 @@ import {
   parseUnits,
   shortAddress,
 } from "@/lib/format";
-import { useWallet } from "@/lib/wallet";
+import { txCall, useWallet } from "@/lib/wallet";
 import styles from "./Vault.module.css";
 import { useVaultFeed } from "./useVaultFeed";
 
@@ -97,8 +99,12 @@ function Following({ vault, trader }: { vault: VaultState; trader: Address }) {
     if (pause.busy) return;
     const next = !vault.paused;
     setTarget(next);
-    // vault.setPaused(next)
-    await pause.run([{ apply: (v) => v && { ...v, paused: next } }]);
+    await pause.run([
+      {
+        apply: (v) => v && { ...v, paused: next },
+        call: txCall({ address: vault.address, abi: vaultAbi, functionName: "setPaused", args: [next] }),
+      },
+    ]);
     setTarget(null);
   }
 
@@ -138,8 +144,15 @@ function Following({ vault, trader }: { vault: VaultState; trader: Address }) {
             type="button"
             className={`${ui.btn} ${ui.btnDanger}`}
             disabled={unfollow.busy}
-            // vault.unfollow(); the screen then shows the empty state.
-            onClick={() => unfollow.run([{ apply: (v) => v && { ...v, trader: null } }])}
+            // The screen then shows the empty state.
+            onClick={() =>
+              unfollow.run([
+                {
+                  apply: (v) => v && { ...v, trader: null },
+                  call: txCall({ address: vault.address, abi: vaultAbi, functionName: "unfollow", args: [] }),
+                },
+              ])
+            }
           >
             {unfollow.label("Unfollow", "Unfollow…")}
           </button>
@@ -399,7 +412,7 @@ function VaultCard({ vault }: { vault: VaultState }) {
         </button>
       </div>
       <span className={ui.small}>Only you can withdraw, any time, even while paused.</span>
-      <AddFundsDialog ref={addRef} />
+      <AddFundsDialog ref={addRef} vault={vault} />
       <WithdrawDialog ref={withdrawRef} vault={vault} />
     </section>
   );
@@ -527,7 +540,7 @@ function CancelButton({ disabled }: { disabled?: boolean }) {
   );
 }
 
-function AddFundsDialog({ ref }: { ref: Ref<HTMLDialogElement> }) {
+function AddFundsDialog({ ref, vault }: { ref: Ref<HTMLDialogElement>; vault: VaultState }) {
   const { walletEth } = useWallet();
   const [amount, setAmount] = useState("0.05");
   const [gasPct, setGasPct] = useState(10);
@@ -555,7 +568,6 @@ function AddFundsDialog({ ref }: { ref: Ref<HTMLDialogElement> }) {
           e.preventDefault();
           if (!ethOk || fund.busy) return;
           const form = e.currentTarget;
-          // vault.fund{ value: amount }(gasPortion)
           const ok = await fund.run([
             {
               apply: (v) =>
@@ -565,6 +577,13 @@ function AddFundsDialog({ ref }: { ref: Ref<HTMLDialogElement> }) {
                   balances: { ...v.balances, WETH: v.balances.WETH + tradingWei },
                 },
               walletDelta: -amountWei!,
+              call: txCall({
+                address: vault.address,
+                abi: vaultAbi,
+                functionName: "fund",
+                args: [gasWei],
+                value: amountWei!,
+              }),
             },
           ]);
           if (ok) closeDialog(form);
@@ -599,15 +618,25 @@ function AddFundsDialog({ ref }: { ref: Ref<HTMLDialogElement> }) {
           if (!usdcOk || approve.busy || deposit.busy) return;
           const form = e.currentTarget;
           if (!isApproved) {
-            // IERC20(mUSDC).approve(vault, amount)
-            if (await approve.run([{ apply: (v) => v }])) setApproved(usdcWei);
+            const approveCall = txCall({
+              address: TOKEN_ADDRESS.mUSDC,
+              abi: mockUsdcAbi,
+              functionName: "approve",
+              args: [vault.address, usdcWei],
+            });
+            if (await approve.run([{ apply: (v) => v, call: approveCall }])) setApproved(usdcWei);
             return;
           }
-          // vault.deposit(mUSDC, amount)
           const ok = await deposit.run([
             {
               apply: (v) =>
                 v && { ...v, balances: { ...v.balances, mUSDC: v.balances.mUSDC + usdcWei } },
+              call: txCall({
+                address: vault.address,
+                abi: vaultAbi,
+                functionName: "deposit",
+                args: [TOKEN_ADDRESS.mUSDC, usdcWei],
+              }),
             },
           ]);
           if (ok) {
@@ -654,6 +683,7 @@ function AddFundsDialog({ ref }: { ref: Ref<HTMLDialogElement> }) {
 type WithdrawToken = TokenSymbol | "ETH";
 
 function WithdrawDialog({ ref, vault }: { ref: Ref<HTMLDialogElement>; vault: VaultState }) {
+  const { account } = useWallet();
   const [token, setToken] = useState<WithdrawToken>("WETH");
   const [amount, setAmount] = useState("");
   const tx = useTx();
@@ -673,13 +703,18 @@ function WithdrawDialog({ ref, vault }: { ref: Ref<HTMLDialogElement>; vault: Va
           e.preventDefault();
           if (!ok || tx.busy) return;
           const form = e.currentTarget;
-          // WETH / mUSDC: vault.withdraw(token, amount, account)
-          // ETH: vault.unwrap(amount, account)
+          if (!account) return;
+          const at = { address: vault.address, abi: vaultAbi } as const;
           const done = await tx.run([
             {
               apply: (v) =>
                 v && { ...v, balances: { ...v.balances, [source]: v.balances[source] - wei! } },
               walletDelta: token === "ETH" ? wei! : 0n,
+              // ETH comes out of the WETH balance, unwrapped on the way.
+              call:
+                token === "ETH"
+                  ? txCall({ ...at, functionName: "unwrap", args: [wei!, account] })
+                  : txCall({ ...at, functionName: "withdraw", args: [TOKEN_ADDRESS[token], wei!, account] }),
             },
           ]);
           if (done) {
@@ -749,14 +784,19 @@ function TopUpDialog({ ref, vault }: { ref: Ref<HTMLDialogElement>; vault: Vault
           if (!ok || tx.busy) return;
           const form = e.currentTarget;
           // A plain ETH transfer to the vault: receive() adds it to the tank.
-          const steps = [
-            { apply: (v: VaultState | null) => v && { ...v, tank: v.tank + wei! }, walletDelta: -wei! },
+          const steps: TxStep[] = [
+            {
+              apply: (v) => v && { ...v, tank: v.tank + wei! },
+              walletDelta: -wei!,
+              call: { address: vault.address, value: wei! },
+            },
           ];
-          // Then vault.coverDebt() if the tank owes the proxy.
+          // Then coverDebt() if the tank owes the proxy.
           if (vault.debt > 0n) {
             steps.push({
               apply: (v) => v && { ...v, tank: v.tank - v.debt, debt: 0n },
               walletDelta: 0n,
+              call: txCall({ address: vault.address, abi: vaultAbi, functionName: "coverDebt", args: [] }),
             });
           }
           if (await tx.run(steps)) closeDialog(form);
