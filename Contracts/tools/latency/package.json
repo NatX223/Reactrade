@@ -1,0 +1,17 @@
+{
+  "name": "reactrade-echo",
+  "version": "1.0.0",
+  "description": "Measures how long each Reactrade copy takes",
+  "scripts": {
+    "watch": "node echo.mjs watch",
+    "backfill": "node echo.mjs backfill",
+    "report": "node echo.mjs report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "viem": "^2.58.4"
+  },
+  "type": "module"
+}
