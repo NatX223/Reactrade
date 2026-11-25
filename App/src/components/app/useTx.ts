@@ -2,12 +2,16 @@
 
 import { useCallback, useState } from "react";
 import type { VaultState } from "@/lib/data/types";
-import { useWallet, type TxPhase } from "@/lib/wallet";
+import { txErrorMessage, useWallet, type TxCall, type TxPhase } from "@/lib/wallet";
 
-/** One contract write: how it changes the vault, and ETH in or out of the wallet. */
+/**
+ * One contract write. Mock mode uses `apply` (how it changes the vault) and
+ * `walletDelta` (ETH in or out of the wallet); chain mode sends `call`.
+ */
 export type TxStep = {
   apply: (v: VaultState | null) => VaultState | null;
   walletDelta?: bigint;
+  call?: TxCall;
 };
 
 /**
@@ -26,14 +30,14 @@ export function useTx() {
       try {
         for (let i = 0; i < steps.length; i++) {
           setStep(steps.length > 1 ? { i: i + 1, n: steps.length } : null);
-          await write(steps[i].apply, setPhase, steps[i].walletDelta ?? 0n);
+          await write(steps[i].apply, setPhase, steps[i].walletDelta ?? 0n, steps[i].call);
         }
         setStep(null);
         return true;
       } catch (err) {
         setPhase("error");
         setStep(null);
-        setError(err instanceof Error ? err.message : String(err));
+        setError(txErrorMessage(err));
         return false;
       }
     },

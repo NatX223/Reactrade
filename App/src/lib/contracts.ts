@@ -3,23 +3,53 @@ import { isAddress } from "./format";
 
 /** Base Sepolia only. */
 export const CHAIN_ID = 84532;
+export const CHAIN_NAME = "Base Sepolia";
 export const EXPLORER = "https://sepolia.basescan.org";
+/** Public RPC. Its eth_getLogs accepts at most LOGS_MAX_RANGE blocks per call. */
+export const RPC_URL = "https://sepolia.base.org";
+export const LOGS_MAX_RANGE = 200n;
+/** Base Sepolia makes a block every 200 ms. */
+export const BLOCK_MS = 200;
 
 /** Mock data layer on unless explicitly turned off. */
 export const MOCK = process.env.NEXT_PUBLIC_MOCK !== "0";
 
+/** WalletConnect Cloud project id. Without it, only injected wallets are offered. */
+export const WC_PROJECT_ID = process.env.NEXT_PUBLIC_WC_PROJECT_ID ?? "";
+
+// NEXT_PUBLIC_* must be read with the literal name so Next inlines them.
 const env = (v: string | undefined): Address | undefined =>
   v && isAddress(v) ? v : undefined;
 
-export const FACTORY = env(process.env.NEXT_PUBLIC_FACTORY);
-export const MUSDC = env(process.env.NEXT_PUBLIC_MUSDC);
-export const WETH =
+export const ZERO_ADDRESS: Address = "0x0000000000000000000000000000000000000000";
+
+const factoryEnv = env(process.env.NEXT_PUBLIC_FACTORY);
+const musdcEnv = env(process.env.NEXT_PUBLIC_MUSDC);
+
+if (!MOCK && (!factoryEnv || !musdcEnv)) {
+  throw new Error(
+    "NEXT_PUBLIC_MOCK=0 needs NEXT_PUBLIC_FACTORY and NEXT_PUBLIC_MUSDC (see .env.example).",
+  );
+}
+
+/** Zero address in mock mode, where nothing reads them. */
+export const FACTORY: Address = factoryEnv ?? ZERO_ADDRESS;
+export const MUSDC: Address = musdcEnv ?? ZERO_ADDRESS;
+export const WETH: Address =
   env(process.env.NEXT_PUBLIC_WETH) ?? "0x4200000000000000000000000000000000000006";
 
-export const TOKEN_ADDRESS: Partial<Record<TokenSymbol, Address>> = {
+export const TOKEN_ADDRESS: Record<TokenSymbol, Address> = {
   WETH,
   mUSDC: MUSDC,
 };
+
+/** WETH or mUSDC for a token address; undefined for anything else. */
+export function tokenSymbol(address: string): TokenSymbol | undefined {
+  const a = address.toLowerCase();
+  if (a === WETH.toLowerCase()) return "WETH";
+  if (a === MUSDC.toLowerCase()) return "mUSDC";
+  return undefined;
+}
 
 /** Estimated callback cost per copy. Tune after the first testnet runs. */
 export const COPY_GAS_COST_ETH = 0.00008;

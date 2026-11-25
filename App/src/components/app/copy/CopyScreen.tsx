@@ -7,9 +7,10 @@ import { AppNav } from "@/components/app/AppNav";
 import { EchoDisc, Skeleton } from "@/components/app/bits";
 import { ConnectPanel } from "@/components/app/StatePanel";
 import ui from "@/components/app/ui.module.css";
-import { TANK_BAR_FULL_WEI } from "@/lib/contracts";
+import { vaultAbi, vaultFactoryAbi } from "@/lib/abis";
+import { FACTORY, MOCK, TANK_BAR_FULL_WEI, TOKEN_ADDRESS } from "@/lib/contracts";
 import { traderProfile } from "@/lib/data";
-import type { Address, VaultState } from "@/lib/data/types";
+import type { Address, TokenRule, VaultState } from "@/lib/data/types";
 import {
   buildFollowArgs,
   copiesFor,
@@ -20,7 +21,7 @@ import {
   type PresetKey,
 } from "@/lib/follow";
 import { formatFixed, formatInt, shortAddress } from "@/lib/format";
-import { mockCreateVault, useWallet } from "@/lib/wallet";
+import { mockCreateVault, txCall, useWallet } from "@/lib/wallet";
 import { useTx, type TxStep } from "../useTx";
 import styles from "./Copy.module.css";
 
@@ -61,27 +62,61 @@ export function CopyScreen({ address }: { address: Address }) {
   );
 }
 
-/** The writes for each starting point, in order. Mirrors the contract calls. */
+const sameRule = (a: TokenRule, b: TokenRule) =>
+  a.allowed === b.allowed && a.maxPerTrade === b.maxPerTrade && a.maxPerDay === b.maxPerDay;
+
+/** The writes for each starting point, in order. Mock applies `apply`; chain sends `call`. */
 function planWrites(trader: Address, args: FollowArgs, vault: VaultState | null): TxStep[] {
   if (!vault) {
-    // factory.createVault{ value: amount }(trader, limits, tokens, rules, gasPortion)
     return [
       {
         apply: () => mockCreateVault({ trader, limits: args.limits, rules: args.rules }),
         walletDelta: -args.amount,
+        call: txCall({
+          address: FACTORY,
+          abi: vaultFactoryAbi,
+          functionName: "createVault",
+          args: [
+            trader,
+            args.limits,
+            [TOKEN_ADDRESS.mUSDC, TOKEN_ADDRESS.WETH],
+            [args.rules.mUSDC, args.rules.WETH],
+            args.gasPortion,
+          ],
+          value: args.amount,
+        }),
       },
     ];
   }
+  const at = { address: vault.address, abi: vaultAbi } as const;
   const plan: TxStep[] = [];
-  // vault.unfollow()
-  if (vault.trader && vault.trader.toLowerCase() !== trader.toLowerCase()) {
-    plan.push({ apply: (v) => v && { ...v, trader: null } });
+  const sameTrader = vault.trader?.toLowerCase() === trader.toLowerCase();
+  if (vault.trader && !sameTrader) {
+    plan.push({
+      apply: (v) => v && { ...v, trader: null },
+      call: txCall({ ...at, functionName: "unfollow", args: [] }),
+    });
   }
-  // vault.setTokenRule(...) for each changed rule
-  plan.push({ apply: (v) => v && { ...v, rules: args.rules } });
-  // vault.follow(trader, limits)
-  plan.push({ apply: (v) => v && { ...v, trader, limits: args.limits, paused: false } });
-  // vault.fund{ value: amount }(gasPortion)
+  if (MOCK) {
+    plan.push({ apply: (v) => v && { ...v, rules: args.rules } });
+  } else {
+    // One setTokenRule per token whose rule differs from what the vault holds.
+    for (const t of ["mUSDC", "WETH"] as const) {
+      if (sameRule(vault.rules[t], args.rules[t])) continue;
+      plan.push({
+        apply: (v) => v,
+        call: txCall({ ...at, functionName: "setTokenRule", args: [TOKEN_ADDRESS[t], args.rules[t]] }),
+      });
+    }
+  }
+  plan.push({
+    apply: (v) => v && { ...v, trader, limits: args.limits, paused: false },
+    // follow() reverts AlreadyFollowing for the current trader; editing limits uses updateLimits.
+    call:
+      sameTrader
+        ? txCall({ ...at, functionName: "updateLimits", args: [args.limits] })
+        : txCall({ ...at, functionName: "follow", args: [trader, args.limits] }),
+  });
   if (args.amount > 0n) {
     plan.push({
       apply: (v) =>
@@ -91,6 +126,7 @@ function planWrites(trader: Address, args: FollowArgs, vault: VaultState | null)
           balances: { ...v.balances, WETH: v.balances.WETH + args.amount - args.gasPortion },
         },
       walletDelta: -args.amount,
+      call: txCall({ ...at, functionName: "fund", args: [args.gasPortion], value: args.amount }),
     });
   }
   return plan;

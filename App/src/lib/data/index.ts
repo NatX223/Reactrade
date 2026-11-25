@@ -2,7 +2,14 @@
 
 /**
  * Read hooks for indexer data (trader stats, swaps, echo times, leaderboard).
- * The indexer doesn't exist yet, so these return mock data in every mode.
+ *
+ * MOCK IN EVERY MODE, including NEXT_PUBLIC_MOCK=0: trader stats, recent
+ * swaps, the echo histogram, the leaderboard and the Results totals need the
+ * indexer, which isn't built yet. These hooks don't read MOCK on purpose;
+ * swap their bodies for the indexer API once it exists (same return types).
+ * Only the connected user's vault and its feed come from the chain
+ * (lib/wallet.tsx, components/app/vault/useVaultFeed.ts).
+ *
  * They return `undefined` until the page is on the client, which renders the
  * skeletons and keeps the clock out of prerendering.
  */
