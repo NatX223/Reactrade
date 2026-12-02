@@ -1,4 +1,4 @@
-# Reactrade
+<img width="1500" height="500" alt="image" src="https://github.com/user-attachments/assets/6ba71384-c7c6-4566-80bc-022322065c4a" /># Reactrade
 
 ### Copy any trader in a heartbeat.
 
@@ -6,7 +6,7 @@
 
 Built for the [Reactive Omni Buildathon](https://dorahacks.io/hackathon/reactive-omni) · Track: **Every Second Counts**
 
-**Live app:** [reactrade.vercel.app](https://reactrade.vercel.app) · **Demo video:** [VIDEO_URL] · **Proof of every loop:** [`Contracts/proof/REPORT.84532.md`](Contracts/proof/REPORT.84532.md)
+**Live app:** [reactrade.vercel.app](https://reactrade.vercel.app) · **Demo video:** [VIDEO_URL](https://www.youtube.com/watch?v=bqodN2M7oUA) · **Proof of every loop:** [`Contracts/proof/REPORT.84532.md`](Contracts/proof/REPORT.84532.md)
 
 ---
 
