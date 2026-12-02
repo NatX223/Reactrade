@@ -6,7 +6,7 @@
 
 Built for the [Reactive Omni Buildathon](https://dorahacks.io/hackathon/reactive-omni) · Track: **Every Second Counts**
 
-**Live app:** [reactrade.vercel.app](https://reactrade.vercel.app) · **Demo video:** [VIDEO_URL](https://www.youtube.com/watch?v=bqodN2M7oUA) · **Proof of every loop:** [`Contracts/proof/REPORT.84532.md`](Contracts/proof/REPORT.84532.md)
+**Live app:** [reactrade.vercel.app](https://reactrade.vercel.app) · **Demo video:** [Demo video](https://www.youtube.com/watch?v=bqodN2M7oUA) · **Proof of every loop:** [`Contracts/proof/REPORT.84532.md`](Contracts/proof/REPORT.84532.md)
 
 ---
 
